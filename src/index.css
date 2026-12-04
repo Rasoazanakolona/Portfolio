@@ -13,3 +13,67 @@ html, body {
     height: 100%;
     width: 100%;
 }
+
+/* =========================================================
+   THÈMES : toutes les couleurs du site sont ici.
+   Mode sombre par défaut, mode clair avec data-theme="clair".
+   ========================================================= */
+:root,
+[data-theme="sombre"] {
+    --fond: #0f172a;
+    --fond-carte: rgba(30, 41, 59, 0.5);
+    --fond-carte-hover: rgba(30, 41, 59, 0.8);
+    --fond-encart: rgba(15, 23, 42, 0.3);
+    --fond-menu: rgba(30, 41, 59, 0.7);
+    --fond-menu-mobile: #111827;
+    --fond-doux: rgba(255, 255, 255, 0.05);
+    --fond-icone: #0f172a;
+    --fond-modal: rgba(11, 15, 39, 0.96);
+    --voile-modal: rgba(2, 6, 23, 0.7);
+    --bordure: rgba(255, 255, 255, 0.1);
+    --bordure-legere: rgba(255, 255, 255, 0.05);
+    --separateur: rgb(39, 44, 63);
+    --texte: #ffffff;
+    --texte-fort: #f1f5f9;
+    --texte-doux: #cbd5e1;
+    --texte-muet: #94a3b8;
+    --titre-carte: rgb(170, 198, 231);
+    --accent: #38bdf8;
+    --accent-texte-inverse: #000000;
+    --ombre: rgba(0, 0, 0, 0.5);
+    --ombre-texte: rgb(0, 0, 0);
+    --filtre-logo-noir: invert(1);
+    color-scheme: dark;
+}
+
+[data-theme="clair"] {
+    --fond: #f1f5f9;
+    --fond-carte: #ffffff;
+    --fond-carte-hover: #ffffff;
+    --fond-encart: #f8fafc;
+    --fond-menu: rgba(255, 255, 255, 0.85);
+    --fond-menu-mobile: #ffffff;
+    --fond-doux: rgba(15, 23, 42, 0.04);
+    --fond-icone: #e0f2fe;
+    --fond-modal: rgba(255, 255, 255, 0.98);
+    --voile-modal: rgba(15, 23, 42, 0.45);
+    --bordure: rgba(15, 23, 42, 0.12);
+    --bordure-legere: rgba(15, 23, 42, 0.07);
+    --separateur: #e2e8f0;
+    --texte: #0f172a;
+    --texte-fort: #0f172a;
+    --texte-doux: #334155;
+    --texte-muet: #64748b;
+    --titre-carte: #334155;
+    --accent: #0284c7;
+    --accent-texte-inverse: #ffffff;
+    --ombre: rgba(15, 23, 42, 0.12);
+    --ombre-texte: transparent;
+    --filtre-logo-noir: none;
+    color-scheme: light;
+}
+
+body {
+    background-color: var(--fond);
+    transition: background-color 0.3s ease;
+}

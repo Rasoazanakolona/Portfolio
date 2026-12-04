@@ -14,7 +14,7 @@
     width: 100%;
     padding: 20px;
     box-sizing: border-box;
-    border-top: solid 2px rgb(39, 44, 63);
+    border-top: solid 2px var(--separateur);
     min-height: calc(100vh - 160px);
     animation: Sorter 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
 }
@@ -45,7 +45,7 @@
 .NomArtiste {
     font-size: 1.9rem;
     font-weight: 800;
-    background: linear-gradient(135deg, #ffffff 0%, #38bdf8 50%, #ffffff 100%);
+    background: linear-gradient(135deg, var(--texte) 0%, var(--accent) 50%, var(--texte) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     margin: 0 0 5px 0;
@@ -58,18 +58,18 @@
     font-size: 1.25rem;
     font-weight: 400;
     line-height: 1.7;
-    color: #cbd5e1;
+    color: var(--texte-doux);
     margin: 0;
     min-height: 100px;
     text-align: left;
     word-break: break-word;
 }
 .cursor {
-    color: #38bdf8;
+    color: var(--accent);
     animation: clignote 0.7s infinite;
 }
 .heartbeat {
-    color: #38bdf8;
+    color: var(--accent);
     animation: pulsation 1s infinite;
 }
 .SocialContainer {
@@ -83,8 +83,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(30, 41, 59, 0.6);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: var(--fond-carte);
+    border: 1px solid var(--bordure);
     border-radius: 50%;
     width: 48px;
     height: 48px;
@@ -93,7 +93,7 @@
 }
 .SocialIconWrapper:hover {
     border-color: rgba(56, 189, 248, 0.4);
-    background: rgba(30, 41, 59, 0.9);
+    background: var(--fond-carte-hover);
     transform: translateY(-3px);
     box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
 }
@@ -101,13 +101,13 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #cbd5e1;
+    color: var(--texte-doux);
     width: 100%;
     height: 100%;
     transition: color 0.3s ease;
 }
 .SocialIconWrapper:hover .SocialLink {
-    color: #38bdf8;
+    color: var(--accent);
 }
 @keyframes clignote {
     50% { opacity: 0; }
@@ -148,4 +148,7 @@
         margin: 10px auto 0 auto;
         justify-content: center;
     }
+}
+.SocialLink svg {
+    color: inherit;
 }

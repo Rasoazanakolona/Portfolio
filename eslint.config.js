@@ -29,6 +29,10 @@ export default [
       ...react.configs['jsx-runtime'].rules,
       ...reactHooks.configs.recommended.rules,
       'react/jsx-no-target-blank': 'off',
+      // Le projet n'utilise pas la bibliothèque prop-types
+      'react/prop-types': 'off',
+      // Autorise les apostrophes françaises (l'application, d'images...) dans le texte JSX
+      'react/no-unescaped-entities': 'off',
       'react-refresh/only-export-components': [
         'warn',
         { allowConstantExport: true },

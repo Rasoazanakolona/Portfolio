@@ -9,8 +9,10 @@ import Competences from './Contenu/Competences/Competence';
 import Contact from './Contenu/Contact/Contact';
 import cv from "./Contenu/Accueil/CV_RASOAZANAKOLONA_Heriniaina_Jean_Marco.pdf"; 
 import styles from './App.module.css';
+import { usePreferences } from './contexte/preferencesContexte';
 
 function App() {
+    const { t, langue } = usePreferences();
     const [position, setPosition] = useState({ x: window.innerWidth - 160, y: 25 });
     const [isDragging, setIsDragging] = useState(false);
     
@@ -82,15 +84,15 @@ function App() {
                         style={{ left: `${position.x}px`, top: `${position.y}px` }}
                         onMouseDown={handleMouseDown}
                         onClick={handleLinkClick} 
-                        title="Maintenez le clic gauche pour glisser, cliquez pour télécharger"
+                        title={t.cv.info}
                     >
                         <DownloadCloud size={22} strokeWidth={1.5} />
-                        <span>Mon CV</span>
+                        <span>{t.cv.bouton}</span>
                     </a>
 
                     <Routes>
                         <Route path='/' element={<Navigate to="/Accueil" replace />} />
-                        <Route path='/Accueil' element={<Accueil/>}/>
+                        <Route path='/Accueil' element={<Accueil key={langue}/>}/>
                         <Route path='/Projet' element={<Projet/>}/>
                         <Route path='/Apropos' element={<Apropos/>}/>
                         <Route path='/Competence/*' element={<Competences/>}/>

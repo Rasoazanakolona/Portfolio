@@ -1,6 +1,12 @@
+import { useEffect, useState } from "react"
+import { AnimatePresence, motion } from "framer-motion"
+import { X, Images, PlayCircle, ExternalLink } from 'lucide-react';
+import { FaGithub } from 'react-icons/fa';
 import styles from "./Projet.module.css"
-import { X } from 'lucide-react';
-import projet from "../../Videos/Projet.mp4"
+import { usePreferences } from '../../contexte/preferencesContexte';
+import Apparition from '../../composants/Apparition';
+
+import videoMateriels from "../../Videos/Projet.mp4"
 import react from "../../Icones/react.png"
 import bootstrap from "../../Icones/bootstrap.png"
 import html from "../../Icones/html.png"
@@ -10,7 +16,6 @@ import django from "../../Icones/django.png"
 import mysql from "../../Icones/mysql.png"
 import postgresql from "../../Icones/postgresql.png"
 import php from "../../Icones/php.png"
-import { useState } from "react"
 
 import CP1 from "../../Captures/Projet1/1.png"
 import CP2 from "../../Captures/Projet1/2.png"
@@ -28,158 +33,169 @@ import CD5 from "../../Captures/Projet2/1 (5).png"
 import CD6 from "../../Captures/Projet2/1 (6).png"
 import CD7 from "../../Captures/Projet2/1 (7).png"
 
+const icones = { HTML: html, CSS: css, JavaScript: js, React: react, Bootstrap: bootstrap, PHP: php, MySQL: mysql, Django: django, PostgreSQL: postgresql };
+
+// Les textes (titre, date, description, légendes) sont dans contexte/traductions.js.
+// Pour afficher les boutons "Code" et "Démo", remplissez simplement github et demo.
+const projets = [
+    {
+        id: "galerie",
+        captures: [CP1, CP2, CP3, CP4, CP5, CP6, CP7],
+        technos: ["HTML", "CSS", "JavaScript"],
+        github: "",
+        demo: "",
+    },
+    {
+        id: "etudiants",
+        captures: [CD1, CD2, CD3, CD4, CD5, CD6, CD7],
+        technos: ["React", "Bootstrap", "PHP", "MySQL"],
+        github: "",
+        demo: "",
+    },
+    {
+        id: "materiels",
+        video: videoMateriels,
+        technos: ["React", "Bootstrap", "Django", "PostgreSQL"],
+        github: "",
+        demo: "",
+    },
+];
+
+function CarteProjet({ projet, textes, t, onOuvrir }) {
+    const [deplie, setDeplie] = useState(false);
+
+    return (
+        <article className={styles.carte}>
+            <div className={styles.corpsCarte}>
+                <span className={styles.date}>{textes.date}</span>
+                <h3>{textes.titre}</h3>
+
+                <p className={deplie ? styles.description : `${styles.description} ${styles.resume}`}>
+                    {textes.description}
+                </p>
+                <button type="button" className={styles.lireSuite} onClick={() => setDeplie(!deplie)}>
+                    {deplie ? t.reduire : t.lireSuite}
+                </button>
+
+                <ul className={styles.badges}>
+                    {projet.technos.map((techno) => (
+                        <li key={techno}>
+                            <img src={icones[techno]} alt="" />
+                            {techno}
+                        </li>
+                    ))}
+                </ul>
+
+                <div className={styles.actions}>
+                    <button type="button" className={styles.boutonPrincipal} onClick={onOuvrir}>
+                        {projet.video ? <PlayCircle size={18} /> : <Images size={18} />}
+                        {projet.video ? t.voirVideo : t.voirCaptures}
+                    </button>
+                    {projet.github && (
+                        <a className={styles.boutonSecondaire} href={projet.github} target="_blank" rel="noopener noreferrer">
+                            <FaGithub size={16} /> {t.code}
+                        </a>
+                    )}
+                    {projet.demo && (
+                        <a className={styles.boutonSecondaire} href={projet.demo} target="_blank" rel="noopener noreferrer">
+                            <ExternalLink size={16} /> {t.demo}
+                        </a>
+                    )}
+                </div>
+            </div>
+        </article>
+    );
+}
 
 function Projet () {
-const [estEnTrainDeFermer, setEstEnTrainDeFermer] = useState(false);
-const [InterfaceImageP, AfficherInterfaceImageP] = useState(false);
-const [InterfaceImageD, AfficherInterfaceImageD] = useState(false);
+    const { t } = usePreferences();
+    const p = t.projets;
+    const [projetOuvert, setProjetOuvert] = useState(null);
 
-const AfficherP = () => {
-    AfficherInterfaceImageP(true);
-    setEstEnTrainDeFermer(false)
-}
-const AfficherD = () =>{
-    AfficherInterfaceImageD(true);
-    setEstEnTrainDeFermer(false)
-}
-const QuittezAffichage = () => {
-    setEstEnTrainDeFermer(true);
+    const fermer = () => setProjetOuvert(null);
 
-    setTimeout (() => {
-        AfficherInterfaceImageP(false) || AfficherInterfaceImageD(false);
-        setEstEnTrainDeFermer(false);
-    }, 1000);
-}
+    // Touche Échap pour fermer + empêche la page de défiler derrière la fenêtre
+    useEffect(() => {
+        if (!projetOuvert) return;
+        const surTouche = (e) => { if (e.key === "Escape") setProjetOuvert(null); };
+        window.addEventListener("keydown", surTouche);
+        document.body.style.overflow = "hidden";
+        return () => {
+            window.removeEventListener("keydown", surTouche);
+            document.body.style.overflow = "";
+        };
+    }, [projetOuvert]);
+
+    const textesOuvert = projetOuvert ? p.liste[projetOuvert.id] : null;
 
     return(
         <div className={styles.Contenu}>
-            <h1>Projets</h1>
-            <div className={styles.Blocs}>
-                <div className={styles.gauche}>
-                    <div className={styles.CGauche}>
-                        <h3>
-                            <span className={styles.dateProjet}>Mai 2024 </span> : Galerie d'images interactive
-                        </h3>
-                            <p>
-                            Ce projet a pour objectif de mettre en avant la maîtrise des propriétés CSS Grid et Flexbox pour la création de mises en page complexes et responsives.
-                            Contrairement aux projets utilisant des frameworks modernes, ce site a été développé exclusivement avec les technologies natives : HTML5, CSS3 et JavaScript pur (Vanilla JS).
-                            Cette approche m'a permis d'approfondir les bases du développement web et d'optimiser les performances d'affichage sans dépendances externes.
-                            </p>
-                        <button type="button" onClick={AfficherP}>Voir les captures</button>
-                        <div className={styles.Techno}>
-                            <img src={html} alt="HTML" title="html"/>
-                            <img src={css} alt="CSS" title="css"/>
-                            <img src={js} alt="JavaScript" title="JavaScript" className={styles.JSIcone}/>
-                        </div>
-                    </div>
-                    <div className={styles.CGauche}>
-                        <h3>
-                            <span className={styles.dateProjet}>Décembre 2024 </span> : Gestion des étudiants et des présences
-                        </h3>
-                    <p>
-                    La création de ce projet permet de centraliser la gestion des étudiants et de leurs présences au sein d'une base de données unique, facilitant ainsi le suivi administratif durant l'année universitaire.
-                    L'application simplifie les tâches de gestion grâce à un système complet (ajout, modification et suppression en cas d'erreur de saisie). Elle offre également aux administrateurs une visualisation claire des statistiques de présence via des graphiques interactifs (affichant en vert les présents et en rouge les absents).
-                    Côté technique, cette application web repose sur React et Bootstrap pour le frontend, PHP pour le backend, et MySQL pour la gestion de la base de données.
-                    </p>
-                        <button type="button" onClick={AfficherD}>Voir les captures</button>
-                        <div className={styles.Techno}>
-                            <img src={react} alt="React" title="react"/>
-                            <img src={bootstrap} alt="Bootstrap" title="bootstrap" className={styles.bootstrapIcone}/>
-                            <img src={php} alt="PHP" title="php" className={styles.phpIcone}/>
-                            <img src={mysql} alt="MySQL" title="mysql" className={styles.mysqlIcone}/>
-                        </div>
-                    </div>
-                </div>
-                <div className={styles.droite}>
-                    <h3>
-                        <span className={styles.dateProjet}>Mars 2025 – Juillet 2025 </span> : Gestion des matériels et des équipements
-                    </h3>
-                    <p>
-                        Ce projet a pour objectif de centraliser la gestion de tous les matériels et équipements au sein du Ministère de l’Enseignement Technique et de la Formation Professionnelle (METFP). Il permet à la DIDN (Direction de l’Innovation et du Développement Numérique) de suivre en temps réel les flux d'entrées et de sorties des équipements dans chaque région de Madagascar. Le développement de cette application web repose sur React pour le frontend, Django pour le backend et PostgreSQL pour la gestion de la base de données.
-                    </p>
-                    <video src={projet} controls></video>
-                    <div className={styles.TechnoTP} >
-                        <img src={react} alt="React" title="react"/>
-                        <img src={bootstrap} alt="Bootstrap" title="bootstrap" className={styles.bootstrapIcone}/>
-                        <img src={django} alt="Django" title="django"/>
-                        <img src={postgresql} alt="PostgreSQL" title="postgresql"/>
-                    </div>
-                </div>
+            <h1>{p.titre}</h1>
+
+            <div className={styles.grille}>
+                {projets.map((projet, i) => (
+                    <Apparition key={projet.id} delai={i * 0.12} className={styles.cellule}>
+                        <CarteProjet
+                            projet={projet}
+                            textes={p.liste[projet.id]}
+                            t={p}
+                            onOuvrir={() => setProjetOuvert(projet)}
+                        />
+                    </Apparition>
+                ))}
             </div>
-            {InterfaceImageP && (
-                <div className={`${styles.BlocImage} ${estEnTrainDeFermer ? styles.BlocImageSortie : "" }`}>
-                    <button type="button" onClick={QuittezAffichage}><X size={24} strokeWidth={2.5} /></button>
-                    <h3>CAPTURES DU PREMIER PROJET "GALERIE D'IMAGES"</h3>
-                    <div className={styles.BlocCaptures}>
-                        <div className={styles.blocCap}>
-                            <p>Authentification</p>
-                            <img src={CP1} alt="" />
-                        </div>
-                        <div className={styles.blocCap}>
-                            <p>Inscription</p>
-                            <img src={CP2} alt="" />
-                        </div>
-                        <div className={styles.blocCap}>
-                            <p>Options d'écran</p>
-                            <img src={CP3} alt="" />
-                        </div>
-                        <div className={styles.blocCap}>
-                            <p>Type d'album</p>
-                            <img src={CP4} alt="" />
-                        </div>
-                        <div className={styles.blocCap}>
-                            <p>Albums Naruto</p>
-                            <img src={CP5} alt="" />
-                        </div>
-                        <div className={styles.blocCap}>
-                            <p>Ensemble de tous les albums</p>
-                            <img src={CP6} alt="" />
-                        </div>
-                        <div className={styles.blocCap}>
-                            <p>Membre</p>
-                            <img src={CP7} alt="" />
-                        </div>
-                    </div>
-                </div>
-            )
-            }
-            {InterfaceImageD && (
-                <div className={`${styles.BlocImage} ${estEnTrainDeFermer ? styles.BlocImageSortie : "" }`}>
-                    <button type="button" onClick={QuittezAffichage}><X size={24} strokeWidth={2.5} /></button>
-                    <h3>CAPTURES DU DEUXIÈME PROJET "GESTION DES ÉTUDIANTS ET DES PRÉSENCES"</h3>
-                    <div className={styles.BlocCaptures}>
-                        <div className={styles.blocCap}>
-                            <p>Page d'accueil</p>
-                            <img src={CD1} alt="" />
-                        </div>
-                        <div className={styles.blocCap}>
-                            <p>Page d'inscription</p>
-                            <img src={CD2} alt="" />
-                        </div>
-                        <div className={styles.blocCap}>
-                            <p>Liste des étudiants</p>
-                            <img src={CD3} alt="" />
-                        </div>
-                        <div className={styles.blocCap}>
-                            <p>Enregistrement des présences</p>
-                            <img src={CD4} alt="" />
-                        </div>
-                        <div className={styles.blocCap}>
-                            <p>Liste des présences</p>
-                            <img src={CD5} alt="" />
-                        </div>
-                        <div className={styles.blocCap}>
-                            <p>Tableau de bord des présences</p>
-                            <img src={CD6} alt="" />
-                        </div>
-                        <div className={styles.blocCap}>
-                            <p>Tableau de bord des présences sous forme de graphique</p>
-                            <img src={CD7} alt="" />
-                        </div>
-                    </div>
-                </div>
-            )
-            }
+
+            <AnimatePresence>
+                {projetOuvert && (
+                    <motion.div
+                        className={styles.voile}
+                        onClick={fermer}
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                    >
+                        <motion.div
+                            className={styles.fenetre}
+                            role="dialog"
+                            aria-modal="true"
+                            aria-label={textesOuvert.titre}
+                            onClick={(e) => e.stopPropagation()}
+                            initial={{ opacity: 0, y: 60, scale: 0.96 }}
+                            animate={{ opacity: 1, y: 0, scale: 1 }}
+                            exit={{ opacity: 0, y: 60, scale: 0.96 }}
+                            transition={{ duration: 0.35, ease: "easeOut" }}
+                        >
+                            <div className={styles.enteteFenetre}>
+                                <div>
+                                    <span className={styles.date}>{projetOuvert.video ? p.video : p.captures}</span>
+                                    <h3>{textesOuvert.titre}</h3>
+                                </div>
+                                <button type="button" className={styles.fermer} onClick={fermer} aria-label={p.fermer} title={p.fermer}>
+                                    <X size={24} strokeWidth={2.5} />
+                                </button>
+                            </div>
+
+                            {/* Seule cette partie défile : l'en-tête (titre + bouton fermer) reste fixe */}
+                            <div className={styles.contenuFenetre}>
+                                {projetOuvert.video ? (
+                                    <video className={styles.videoFenetre} src={projetOuvert.video} controls autoPlay />
+                                ) : (
+                                    <div className={styles.grilleCaptures}>
+                                        {projetOuvert.captures.map((capture, i) => (
+                                            <figure key={capture} className={styles.capture}>
+                                                <a href={capture} target="_blank" rel="noopener noreferrer">
+                                                    <img src={capture} alt={textesOuvert.captures[i]} loading="lazy" />
+                                                </a>
+                                                <figcaption>{textesOuvert.captures[i]}</figcaption>
+                                            </figure>
+                                        ))}
+                                    </div>
+                                )}
+                            </div>
+                        </motion.div>
+                    </motion.div>
+                )}
+            </AnimatePresence>
         </div>
     )
 }

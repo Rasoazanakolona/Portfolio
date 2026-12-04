@@ -1,11 +1,14 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
+import { motion } from 'framer-motion';
 import styles from "./Acceuil.module.css";
 import Profile from "../../Images/Profil.jpg";
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
+import { usePreferences } from '../../contexte/preferencesContexte';
 
 function Accueil () {
-    const fullText = "Étudiant en Informatique et passionné par le développement, mon expertise technique s'étend des architectures Front-end aux solutions Back-end, avec une attention constante portée à l'expérience utilisateur.";
-    
+    const { t } = usePreferences();
+    const fullText = t.accueil.presentation;
+
     const [displayText, setDisplayText] = useState("");
     const [index, setIndex] = useState(0);
     const [phase, setPhase] = useState("waiting");
@@ -14,7 +17,7 @@ function Accueil () {
         if (phase === "waiting") {
             const startTimeout = setTimeout(() => {
                 setPhase("typing");
-            }, 1800); 
+            }, 1800);
             return () => clearTimeout(startTimeout);
         }
 
@@ -34,12 +37,24 @@ function Accueil () {
     return (
         <div className={styles.contenuAccueil}>
             <header className={styles.HeroSection}>
-                <h1>Accueil</h1>
+                <h1>{t.accueil.titre}</h1>
             </header>
             <div className={styles.Blocs}>
                 <div className={styles.ContenuAnt}>
-                    <img src={Profile} alt="Profile" className={styles.ProfilImage} />
-                    <div className={styles.TextWrapper}>
+                    <motion.img
+                        src={Profile}
+                        alt={t.accueil.photo}
+                        className={styles.ProfilImage}
+                        initial={{ opacity: 0, scale: 0.85 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        transition={{ duration: 0.7, ease: "easeOut" }}
+                    />
+                    <motion.div
+                        className={styles.TextWrapper}
+                        initial={{ opacity: 0, x: 40 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ duration: 0.7, delay: 0.2, ease: "easeOut" }}
+                    >
                         <h2 className={styles.NomArtiste}>
                             Rasoazanakolona Heriniaina Jean Marco
                         </h2>
@@ -51,20 +66,20 @@ function Accueil () {
                                 </span>
                             )}
                         </h3>
-                        
+
                         <div className={styles.SocialContainer}>
                             <div className={styles.SocialIconWrapper}>
-                                <a href="https://github.com/Rasoazanakolona" target="_blank" rel="noopener noreferrer" className={styles.SocialLink} title="Mon GitHub">
+                                <a href="https://github.com/Rasoazanakolona" target="_blank" rel="noopener noreferrer" className={styles.SocialLink} title={t.accueil.github} aria-label={t.accueil.github}>
                                     <FaGithub size={22} />
                                 </a>
                             </div>
                             <div className={styles.SocialIconWrapper}>
-                                <a href="https://www.linkedin.com/in/marco-heriniaina" target="_blank" rel="noopener noreferrer" className={styles.SocialLink} title="Mon LinkedIn">
+                                <a href="https://www.linkedin.com/in/marco-heriniaina" target="_blank" rel="noopener noreferrer" className={styles.SocialLink} title={t.accueil.linkedin} aria-label={t.accueil.linkedin}>
                                     <FaLinkedin size={22} />
                                 </a>
                             </div>
                         </div>
-                    </div>
+                    </motion.div>
                 </div>
             </div>
         </div>

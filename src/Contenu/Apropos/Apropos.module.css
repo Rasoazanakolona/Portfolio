@@ -2,15 +2,15 @@
     margin: 20px 0 20px 25px;
 }
 .blocs{
-    border-top: solid 2px rgb(39, 44, 63);
+    border-top: solid 2px var(--separateur);
     display: flex;
     flex-direction: column;
     padding:  0 25px 40px 25px;
     animation: Sorter 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
 }
 .IPersonnelle, .InfoBloc{
-    background: rgba(30, 41, 59, 0.5);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: var(--fond-carte);
+    border: 1px solid var(--bordure);
     border-radius: 12px;
     overflow: hidden;
     transition: all 0.3s ease;
@@ -18,9 +18,9 @@
 }
 .IPersonnelle:hover, .InfoBloc:hover {
     border-color: rgba(56, 189, 248, 0.4);
-    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 25px 50px -12px var(--ombre);
     transform: translateY(-5px);
-    background: rgba(30, 41, 59, 0.8);
+    background: var(--fond-carte-hover);
 }
 
 .TitreBlocs{
@@ -28,12 +28,12 @@
     align-items: center;
     gap: 12px;
     padding: 15px 20px;
-    background-color:  rgba(255, 255, 255, 0.05);
-    border-bottom: px solid rgba(255, 255, 255, 0.1);
+    background-color:  var(--bordure-legere);
+    border-bottom: px solid var(--bordure);
 }
 .TitreBlocs h3 {
     letter-spacing: 3px;
-    color:  #38bdf8;
+    color:  var(--accent);
     margin: 0;
     font-size: 0.9rem;
 }
@@ -46,19 +46,31 @@
     font-size: 1rem;
 }
 .detailIP div h4, .detailIDS div h4{
-    color: #c0d1ea;
+    color: var(--texte-doux);
     width: 120px;
     font-weight: 600;
 }
 .detailIP div p {
-    color: #f1f5f9;
+    color: var(--texte-fort);
 }
 .Specialiter{
     font-weight: bold;
-    color: white;
+    color: var(--texte);
     background: rgba(56, 189, 248, 0.2);
     padding: 2px 8px;
     border-radius: 4px;
+}
+.iconeTitre {
+    color: var(--accent);
+    flex-shrink: 0;
+}
+/* Les deux blocs du bas gardent la même hauteur */
+.autresInfo > div {
+    display: flex;
+    flex-direction: column;
+}
+.autresInfo .InfoBloc {
+    flex: 1;
 }
 .autresInfo{
     display: grid;
@@ -82,7 +94,7 @@
 
 .detailIDS div p {
     line-height: 1.6;
-    color: #cbd5e1;
+    color: var(--texte-doux);
 }
 @media (max-width: 768px) {
     .autresInfo {

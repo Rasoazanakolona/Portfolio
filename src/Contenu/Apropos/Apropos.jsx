@@ -1,54 +1,63 @@
 import styles from "./Apropos.module.css"
 import { User, Target, Award, CheckCircle } from 'lucide-react';
+import { usePreferences } from '../../contexte/preferencesContexte';
+import Apparition from '../../composants/Apparition';
 
 function Apropos () {
+    const { t } = usePreferences();
+    const a = t.apropos;
+
     return(
         <div className={styles.Apropos}>
-            <h1>À Propos</h1>
+            <h1>{a.titre}</h1>
             <div className={styles.blocs}>
-                <div className={styles.IPersonnelle}>
-                    <div className={styles.TitreBlocs}>
-                        <User size={22} color="#38bdf8" />
-                        <h3>INFORMATIONS PERSONNELLES</h3>
+                <Apparition>
+                    <div className={styles.IPersonnelle}>
+                        <div className={styles.TitreBlocs}>
+                            <User size={22} className={styles.iconeTitre} />
+                            <h3>{a.infosPerso}</h3>
+                        </div>
+                        <div className={styles.detailIP}>
+                            <div>
+                                <h4>{a.nom}</h4>
+                                <p> RASOAZANAKOLONA</p>
+                            </div>
+                            <div>
+                                <h4>{a.prenom}</h4>
+                                <p>Heriniaina Jean Marco</p>
+                            </div>
+                            <div>
+                                <h4>{a.specialite}</h4>
+                                <p className={styles.Specialiter}>{a.metier}</p>
+                            </div>
+                        </div>
                     </div>
-                    <div className={styles.detailIP}>
-                        <div>
-                            <h4>Nom :</h4>
-                            <p> RASOAZANAKOLONA</p>
-                        </div>
-                        <div>
-                            <h4>Prénom :</h4>
-                            <p>Heriniaina Jean Marco</p>
-                        </div>
-                        <div>
-                            <h4>Spécialité :</h4>
-                            <p className={styles.Specialiter}>Développeur Web</p>
-                        </div>
-                    </div>
-                </div>
+                </Apparition>
                 <div className={styles.autresInfo}>
-                    <div className={styles.InfoBloc}>
-                        <div className={styles.TitreBlocs}>
-                            <Award size={22} color="#38bdf8" />
-                            <h3>COMPÉTENCES PERSONNELLES</h3>
+                    <Apparition delai={0.1}>
+                        <div className={styles.InfoBloc}>
+                            <div className={styles.TitreBlocs}>
+                                <Award size={22} className={styles.iconeTitre} />
+                                <h3>{a.competencesPerso}</h3>
+                            </div>
+                            <div className={styles.detailID}>
+                                {a.qualites.map((qualite) => (
+                                    <p key={qualite}><CheckCircle size={14} />  {qualite}</p>
+                                ))}
+                            </div>
                         </div>
-                       <div className={styles.detailID}>
-                            <p> <CheckCircle size={14} />  Sérieux</p>
-                            <p> <CheckCircle size={14} />  Flexible </p>
-                            <p> <CheckCircle size={14} />  Travail en équipe</p>
-                            <p> <CheckCircle size={14} />  Curieux</p>
-                            <p> <CheckCircle size={14} />  Créatif</p>
+                    </Apparition>
+                    <Apparition delai={0.2}>
+                        <div className={styles.InfoBloc}>
+                            <div className={styles.TitreBlocs}>
+                                <Target size={22} className={styles.iconeTitre} />
+                                <h3>{a.objectifs}</h3>
+                            </div>
+                            <div className={styles.detailIDS}>
+                                <p>{a.objectifTexte}</p>
+                            </div>
                         </div>
-                    </div>
-                    <div className={styles.InfoBloc}>
-                        <div className={styles.TitreBlocs}>
-                            <Target size={22} color="#38bdf8" />
-                            <h3>OBJECTIFS</h3>
-                        </div>
-                       <div className={styles.detailIDS}>
-                            <p>Recherche d'un stage de 3 mois immédiatement disponible dans le domaine du développement web et logiciel. </p>
-                        </div>
-                    </div>
+                    </Apparition>
                 </div>
             </div>
         </div>

@@ -1,10 +1,17 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr" data-theme="sombre">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Mon_Portfolio</title>
+    <title>Portfolio – Rasoazanakolona Heriniaina Jean Marco</title>
+    <script>
+      // Applique le thème sauvegardé avant l'affichage (évite un flash du mauvais thème)
+      try {
+        var theme = localStorage.getItem("theme");
+        if (theme === "clair" || theme === "sombre") document.documentElement.dataset.theme = theme;
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

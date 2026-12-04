@@ -3,23 +3,23 @@
     margin-left: 20px;
     margin-right: 20px;
     padding: 20px;
-    background: rgba(30, 41, 59, 0.4);
+    background: var(--fond-carte);
     border-radius: 15px;
-    border: 1px solid rgba(212, 4, 4, 0.05);
+    border: 1px solid var(--bordure-legere);
     transition: 0.3s ;
     position: relative;
 }
 
 .carte:hover {
-    background: rgba(34, 46, 67, 0.4);
-    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    background: var(--fond-carte-hover);
+    box-shadow: 0 25px 50px -12px var(--ombre);
     transform: translateY(-5px);
     border-color: rgba(56, 189, 248, 0.4);
 }
 
 .carte h3 {
-    color: rgb(170, 198, 231);
-    text-shadow: 0 0 20px rgb(0, 0, 0);
+    color: var(--titre-carte);
+    text-shadow: 0 0 20px var(--ombre-texte);
     letter-spacing: 2px; 
 }
 
@@ -37,7 +37,7 @@
 }
 
 .carte p {
-    color: #868687;
+    color: var(--texte-muet);
     font-weight: 600;
 }
 
@@ -58,7 +58,7 @@
 .teteDePres h3 {
     font-size: 1.1rem;
     letter-spacing: 3px;
-    color: #38bdf8;
+    color: var(--accent);
     text-transform: uppercase;
     text-decoration: none !important;
 }
@@ -147,14 +147,17 @@
     align-items: center;
 }
 
-/* Le logo Ollama est noir : on l'inverse en blanc pour qu'il soit visible sur le fond sombre */
-.ollamaIcone {
-    width: 45px !important;
-    filter: invert(1) drop-shadow(0 0 8px rgba(0, 0, 0, 0.2)) !important;
+/* Logos noirs (Ollama, GitHub) : inversés en blanc en mode sombre, normaux en mode clair */
+.ollamaIcone { width: 45px !important; }
+
+.ollamaIcone,
+.logoNoir {
+    filter: var(--filtre-logo-noir) drop-shadow(0 0 8px rgba(0, 0, 0, 0.2)) !important;
 }
 
-.ollamaIcone:hover {
-    filter: invert(1) drop-shadow(0 0 15px rgba(56, 189, 248, 0.3)) !important;
+.ollamaIcone:hover,
+.logoNoir:hover {
+    filter: var(--filtre-logo-noir) drop-shadow(0 0 15px rgba(56, 189, 248, 0.3)) !important;
 }
 
 .elixirIcone { width: 45px !important; }
@@ -269,4 +272,18 @@
         width: 50px !important;
         height: 50px;
     }
+}
+
+/* Icônes lucide (en-têtes des cartes, Merise) : couleur d'accent du thème */
+.teteDePres svg,
+.iconeMerise svg {
+    color: var(--accent);
+    flex-shrink: 0;
+}
+
+.iconeMerise {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 10px;
 }
