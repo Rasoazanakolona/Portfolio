@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react"
 import { AnimatePresence, motion } from "framer-motion"
-import { X, Images, PlayCircle, ExternalLink, Play } from 'lucide-react';
+import { X, Images, PlayCircle, ExternalLink, Play, ChevronLeft, ChevronRight } from 'lucide-react';
 import { FaGithub } from 'react-icons/fa';
 import styles from "./Projet.module.css"
 import { usePreferences } from '../../contexte/preferencesContexte';
@@ -124,6 +124,99 @@ function LecteurVideo({ src, libelle }) {
     );
 }
 
+// Légende affichée 2 secondes en haut de la visionneuse, puis elle disparaît.
+// Le composant est recréé (key) à chaque changement de capture, ce qui relance le minuteur.
+function LegendeTemporaire({ texte }) {
+    const [visible, setVisible] = useState(true);
+
+    useEffect(() => {
+        const minuteur = setTimeout(() => setVisible(false), 2000);
+        return () => clearTimeout(minuteur);
+    }, []);
+
+    return (
+        <AnimatePresence>
+            {visible && (
+                <motion.p
+                    className={styles.legendeVisionneuse}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.3 }}
+                >
+                    {texte}
+                </motion.p>
+            )}
+        </AnimatePresence>
+    );
+}
+
+// Visionneuse plein écran : une capture à la fois, flèches gauche/droite pour passer
+// d'une capture à l'autre du même projet (boutons ou touches du clavier).
+function Visionneuse({ captures, legendes, index, onChanger, onFermer, t }) {
+    const total = captures.length;
+    const precedente = () => onChanger((index - 1 + total) % total);
+    const suivante = () => onChanger((index + 1) % total);
+
+    useEffect(() => {
+        const surTouche = (e) => {
+            if (e.key === "ArrowLeft") onChanger((index - 1 + total) % total);
+            if (e.key === "ArrowRight") onChanger((index + 1) % total);
+        };
+        window.addEventListener("keydown", surTouche);
+        return () => window.removeEventListener("keydown", surTouche);
+    }, [index, total, onChanger]);
+
+    // Les clics sur les boutons et l'image ne doivent pas fermer la visionneuse
+    const sansFermer = (action) => (e) => { e.stopPropagation(); action(); };
+
+    return (
+        <motion.div
+            className={styles.visionneuse}
+            role="dialog"
+            aria-modal="true"
+            aria-label={legendes[index]}
+            onClick={(e) => { e.stopPropagation(); onFermer(); }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+        >
+            <LegendeTemporaire key={index} texte={`${legendes[index]} (${index + 1}/${total})`} />
+
+            <button type="button" className={`${styles.boutonVisionneuse} ${styles.fermerVisionneuse}`} onClick={sansFermer(onFermer)} aria-label={t.fermer} title={t.fermer}>
+                <X size={24} strokeWidth={2.5} />
+            </button>
+
+            {total > 1 && (
+                <button type="button" className={`${styles.boutonVisionneuse} ${styles.flecheGauche}`} onClick={sansFermer(precedente)} aria-label={t.precedente} title={t.precedente}>
+                    <ChevronLeft size={30} strokeWidth={2.5} />
+                </button>
+            )}
+
+            <AnimatePresence mode="wait">
+                <motion.img
+                    key={captures[index]}
+                    src={captures[index]}
+                    alt={legendes[index]}
+                    className={styles.imageVisionneuse}
+                    onClick={(e) => e.stopPropagation()}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.15 }}
+                />
+            </AnimatePresence>
+
+            {total > 1 && (
+                <button type="button" className={`${styles.boutonVisionneuse} ${styles.flecheDroite}`} onClick={sansFermer(suivante)} aria-label={t.suivante} title={t.suivante}>
+                    <ChevronRight size={30} strokeWidth={2.5} />
+                </button>
+            )}
+        </motion.div>
+    );
+}
+
 function CarteProjet({ projet, textes, t, onOuvrir }) {
     const [deplie, setDeplie] = useState(false);
 
@@ -174,20 +267,27 @@ function Projet () {
     const { t } = usePreferences();
     const p = t.projets;
     const [projetOuvert, setProjetOuvert] = useState(null);
+    // Index de la capture affichée en grand (null = visionneuse fermée)
+    const [captureOuverte, setCaptureOuverte] = useState(null);
 
-    const fermer = () => setProjetOuvert(null);
+    const fermer = () => { setProjetOuvert(null); setCaptureOuverte(null); };
 
-    // Touche Échap pour fermer + empêche la page de défiler derrière la fenêtre
+    // Touche Échap : ferme d'abord la visionneuse, puis la fenêtre du projet.
+    // Empêche aussi la page de défiler derrière la fenêtre.
     useEffect(() => {
         if (!projetOuvert) return;
-        const surTouche = (e) => { if (e.key === "Escape") setProjetOuvert(null); };
+        const surTouche = (e) => {
+            if (e.key !== "Escape") return;
+            if (captureOuverte !== null) setCaptureOuverte(null);
+            else setProjetOuvert(null);
+        };
         window.addEventListener("keydown", surTouche);
         document.body.style.overflow = "hidden";
         return () => {
             window.removeEventListener("keydown", surTouche);
             document.body.style.overflow = "";
         };
-    }, [projetOuvert]);
+    }, [projetOuvert, captureOuverte]);
 
     const textesOuvert = projetOuvert ? p.liste[projetOuvert.id] : null;
 
@@ -246,9 +346,9 @@ function Projet () {
                                     <div className={styles.grilleCaptures}>
                                         {projetOuvert.captures.map((capture, i) => (
                                             <figure key={capture} className={styles.capture}>
-                                                <a href={capture} target="_blank" rel="noopener noreferrer">
-                                                    <img src={capture} alt={textesOuvert.captures[i]} loading="lazy" />
-                                                </a>
+                                                <button type="button" className={styles.miniature} onClick={() => setCaptureOuverte(i)} aria-label={textesOuvert.captures[i]}>
+                                                    <img src={capture} alt="" loading="lazy" />
+                                                </button>
                                                 <figcaption>{textesOuvert.captures[i]}</figcaption>
                                             </figure>
                                         ))}
@@ -256,6 +356,19 @@ function Projet () {
                                 )}
                             </div>
                         </motion.div>
+
+                        <AnimatePresence>
+                            {captureOuverte !== null && projetOuvert.captures && (
+                                <Visionneuse
+                                    captures={projetOuvert.captures}
+                                    legendes={textesOuvert.captures}
+                                    index={captureOuverte}
+                                    onChanger={setCaptureOuverte}
+                                    onFermer={() => setCaptureOuverte(null)}
+                                    t={p}
+                                />
+                            )}
+                        </AnimatePresence>
                     </motion.div>
                 )}
             </AnimatePresence>

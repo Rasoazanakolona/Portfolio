@@ -263,6 +263,16 @@
     gap: 8px;
 }
 
+/* Miniature cliquable : ouvre la capture dans la visionneuse */
+.miniature {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
 .capture img {
     width: 100%;
     display: block;
@@ -280,6 +290,115 @@
     color: var(--texte-doux);
     font-size: 0.9rem;
     text-align: center;
+}
+
+/* ===== Visionneuse : une capture en grand, flèches pour passer à la suivante ===== */
+.visionneuse {
+    position: fixed;
+    inset: 0;
+    z-index: 10001; /* au-dessus de la fenêtre du projet */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 70px 84px;
+    background: rgba(2, 6, 23, 0.94);
+}
+
+.imageVisionneuse {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: 8px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+}
+
+/* Titre de la capture : en haut au centre, visible 2 secondes */
+.legendeVisionneuse {
+    position: absolute;
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: calc(100% - 150px);
+    margin: 0;
+    padding: 8px 18px;
+    color: #ffffff;
+    font-weight: 600;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8); /* reste lisible sans fond */
+    text-align: center;
+    pointer-events: none;
+}
+
+.boutonVisionneuse {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    cursor: pointer;
+    transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.boutonVisionneuse:hover,
+.boutonVisionneuse:focus-visible {
+    background: rgba(56, 189, 248, 0.85);
+    border-color: transparent;
+}
+
+.boutonVisionneuse svg {
+    color: inherit;
+}
+
+.fermerVisionneuse {
+    top: 14px;
+    right: 14px;
+    width: 44px;
+    height: 44px;
+}
+
+.flecheGauche,
+.flecheDroite {
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.flecheGauche {
+    left: 16px;
+}
+
+.flecheDroite {
+    right: 16px;
+}
+
+@media (max-width: 600px) {
+    .visionneuse {
+        padding: 70px 10px;
+    }
+
+    /* Sur téléphone, les flèches passent en bas pour ne pas cacher l'image */
+    .flecheGauche,
+    .flecheDroite {
+        top: auto;
+        bottom: 14px;
+        transform: none;
+    }
+
+    .flecheGauche {
+        left: calc(50% - 62px);
+    }
+
+    .flecheDroite {
+        right: calc(50% - 62px);
+    }
+
+    .legendeVisionneuse {
+        max-width: calc(100% - 80px);
+        font-size: 0.85rem;
+    }
 }
 
 /* Lecteur vidéo : grand bouton ▶ par-dessus tant que la vidéo n'est pas lancée */
