@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import BarreProgression from './composants/BarreProgression';
 import Menu from "./menu/Menu";
 import Accueil from './Contenu/Accueil/Accueil';
 import Projet from "./Contenu/Projets/Projet";
@@ -48,6 +49,9 @@ function App() {
         <div className={styles.corps}>
             <div className={styles.Menu} ref={menuRef}>
                 <Menu/>
+                {/* Progression du défilement sur la bordure du bas du menu ;
+                    cliquable et déplaçable (remplace la barre de défilement de droite) */}
+                <BarreProgression className={styles.pisteProgression} classeRemplissage={styles.progression} />
             </div>
             <div className={styles.Contenue}>
                 {/* Toutes les sections sur une seule page, dans l'ordre du menu */}

@@ -90,3 +90,12 @@ body {
     background-color: var(--fond);
     transition: background-color 0.3s ease;
 }
+
+/* Barre de défilement de droite cachée : la progression est affichée sous le menu.
+   La page défile toujours normalement (molette, clavier, tactile). */
+html {
+    scrollbar-width: none;
+}
+html::-webkit-scrollbar {
+    display: none;
+}
