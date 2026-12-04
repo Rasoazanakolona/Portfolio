@@ -19,7 +19,6 @@
     grid-template-columns: repeat(2, 1fr);
     gap: 25px;
     width: 100%;
-    max-width: 1100px;
 }
 /* Optionnel : Permet à la 5ème carte (LinkedIn) de prendre toute la largeur si elle se retrouve seule sur sa ligne */
 .grilleContact > .cellule:nth-child(5):last-child {
@@ -120,5 +119,12 @@
     }
     .contactLink p {
         font-size: 0.95rem;
+    }
+}
+
+/* Petit écran : mêmes marges que les compétences */
+@media (max-width: 600px) {
+    .blocs {
+        padding: 20px 12px 30px 12px;
     }
 }
