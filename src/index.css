@@ -48,6 +48,10 @@ html, body {
     --ombre: rgba(0, 0, 0, 0.5);
     --ombre-texte: rgb(0, 0, 0);
     --filtre-logo-noir: invert(1);
+    --halo-bleu: rgba(56, 189, 248, 0.10);
+    --halo-violet: rgba(124, 58, 237, 0.11);
+    --halo-cyan: rgba(45, 212, 191, 0.05);
+    --point-grille: rgba(255, 255, 255, 0.07);
     color-scheme: dark;
 }
 
@@ -75,6 +79,10 @@ html, body {
     --ombre: rgba(15, 23, 42, 0.12);
     --ombre-texte: transparent;
     --filtre-logo-noir: none;
+    --halo-bleu: rgba(14, 165, 233, 0.09);
+    --halo-violet: rgba(139, 92, 246, 0.08);
+    --halo-cyan: rgba(20, 184, 166, 0.05);
+    --point-grille: rgba(15, 23, 42, 0.09);
     color-scheme: light;
 }
 

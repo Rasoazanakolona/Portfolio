@@ -2,8 +2,99 @@
     display: flex;
     flex-direction: column;
     width: 100%;
+    position: relative;
+    overflow: hidden;
 }
+
+/* ===== Fond animé de l'accueil ===== */
+.fondAnime {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Grille de points fine, qui s'efface vers les bords */
+.grillePoints {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(var(--point-grille) 1px, transparent 1.5px);
+    background-size: 28px 28px;
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 25%, transparent 75%);
+    mask-image: radial-gradient(ellipse at center, #000 25%, transparent 75%);
+}
+
+/* Halos de lumière : dégradés radiaux (pas de filtre flou, donc très légers) */
+.halo {
+    position: absolute;
+    border-radius: 50%;
+    will-change: transform;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+.halo1 {
+    width: 620px;
+    height: 620px;
+    /* Halo bleu : reste dans le coin en haut à gauche */
+    top: -25%;
+    left: -10%;
+    background: radial-gradient(circle, var(--halo-bleu) 0%, transparent 68%);
+    animation-name: derive1;
+    animation-duration: 22s;
+}
+
+.halo2 {
+    width: 560px;
+    height: 560px;
+    /* Halo violet : reste dans le coin en bas à droite */
+    bottom: -30%;
+    right: -10%;
+    background: radial-gradient(circle, var(--halo-violet) 0%, transparent 68%);
+    animation-name: derive2;
+    animation-duration: 26s;
+}
+
+.halo3 {
+    width: 420px;
+    height: 420px;
+    top: 35%;
+    left: 45%;
+    background: radial-gradient(circle, var(--halo-cyan) 0%, transparent 68%);
+    animation-name: derive3;
+    animation-duration: 30s;
+}
+
+/* Les deux grands halos bougent chacun dans leur coin, sans jamais aller vers le centre */
+@keyframes derive1 {
+    0%   { transform: translate(0, 0) scale(1); }
+    50%  { transform: translate(8vw, 4vh) scale(1.1); }
+    100% { transform: translate(2vw, 10vh) scale(0.95); }
+}
+
+@keyframes derive2 {
+    0%   { transform: translate(0, 0) scale(1); }
+    50%  { transform: translate(-8vw, -4vh) scale(1.1); }
+    100% { transform: translate(-2vw, -10vh) scale(0.95); }
+}
+
+@keyframes derive3 {
+    0%   { transform: translate(0, 0) scale(0.9); }
+    50%  { transform: translate(-22vw, -18vh) scale(1.2); }
+    100% { transform: translate(12vw, -6vh) scale(1); }
+}
+
+/* Pas d'animation si l'utilisateur l'a désactivée dans son système */
+@media (prefers-reduced-motion: reduce) {
+    .fondAnime {
+        display: none;
+    }
+}
+
 .Blocs {
+    position: relative;
+    z-index: 1;
     display: flex;
     flex-direction: column;
     align-items: center;

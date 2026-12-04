@@ -36,6 +36,15 @@ function Accueil () {
 
     return (
         <div className={styles.contenuAccueil}>
+            {/* Fond animé : grille de points discrète + 3 halos de lumière qui dérivent lentement.
+                Uniquement du CSS (transform), très léger pour le processeur. */}
+            <div className={styles.fondAnime} aria-hidden="true">
+                <div className={styles.grillePoints} />
+                <div className={`${styles.halo} ${styles.halo1}`} />
+                <div className={`${styles.halo} ${styles.halo2}`} />
+                <div className={`${styles.halo} ${styles.halo3}`} />
+            </div>
+
             <div className={styles.Blocs}>
                 <div className={styles.ContenuAnt}>
                     <motion.img
