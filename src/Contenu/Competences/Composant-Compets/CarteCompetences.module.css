@@ -1,0 +1,166 @@
+/* ===== Cartes de compétences (Web, Base de données, Outils) ===== */
+
+/* Conteneur des cartes d'un onglet : 2 colonnes sur grand écran */
+.cartes {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    padding: 30px 25px 10px 25px;
+}
+
+/* Carte qui prend toute la largeur (ex : Outils) */
+.pleineLargeur {
+    grid-column: 1 / -1;
+}
+
+.cellule {
+    display: flex;
+}
+
+.carte {
+    flex: 1;
+    background: var(--fond-carte);
+    border: 1px solid var(--bordure);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.carte:hover {
+    border-color: rgba(56, 189, 248, 0.35);
+    box-shadow: 0 20px 40px -15px var(--ombre);
+}
+
+.entete {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 22px;
+    background: rgba(15, 66, 91, 0.12);
+    border-bottom: 1px solid var(--bordure-legere);
+}
+
+.entete svg {
+    color: var(--accent);
+    flex-shrink: 0;
+}
+
+.entete h3 {
+    color: var(--accent);
+    font-size: 1rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.corps {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding: 20px 22px 24px 22px;
+}
+
+.titreGroupe {
+    color: var(--texte-muet);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+/* Grille de tuiles : autant de colonnes que la place le permet, toutes de même largeur */
+.grilleTuiles {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+    gap: 14px;
+}
+
+.tuile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 10px 14px 10px;
+    border-radius: 14px;
+    background: var(--fond-encart);
+    border: 1px solid var(--bordure-legere);
+    text-align: center;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.tuile:hover {
+    transform: translateY(-4px);
+    border-color: rgba(56, 189, 248, 0.45);
+}
+
+/* Cadre clair de taille fixe : tous les logos ont la même taille
+   et restent visibles, même les logos sombres (Elixir, GitHub, Ollama) */
+.cadreLogo {
+    width: 64px;
+    height: 64px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--fond-logo);
+    box-shadow: 0 4px 12px -4px var(--ombre);
+}
+
+.cadreLogo img {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+}
+
+/* Icône sans logo (Merise) */
+.cadreLogo svg {
+    width: 38px;
+    height: 38px;
+    color: #0284c7;
+}
+
+.nom {
+    color: var(--texte-fort);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.precision {
+    color: var(--texte-muet);
+    font-size: 0.75rem;
+    margin-top: -6px;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 1000px) {
+    .cartes {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .cartes {
+        padding: 20px 12px 10px 12px;
+        gap: 18px;
+    }
+
+    .corps {
+        padding: 16px 14px 20px 14px;
+    }
+
+    .grilleTuiles {
+        grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+        gap: 10px;
+    }
+
+    .cadreLogo {
+        width: 54px;
+        height: 54px;
+    }
+
+    .cadreLogo img {
+        width: 36px;
+        height: 36px;
+    }
+}

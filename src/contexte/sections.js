@@ -24,11 +24,12 @@ export function sectionDepuisAncienneAdresse(chemin) {
     return anciennesAdresses[debut] || null;
 }
 
-// Onglet de Compétences demandé par une ancienne adresse (ex : /Competence/Outils)
+// Onglet de Compétences demandé par une ancienne adresse (ex : /Competence/Outils).
+// L'ancien onglet « Application » (NetBeans) a été regroupé dans Outils.
 export function ongletDepuisAncienneAdresse(chemin) {
     const morceaux = chemin.toLowerCase().split("/");
     if (morceaux[1] !== "competence") return null;
-    const onglets = { web: "web", application: "application", bdd: "bdd", outils: "outils" };
+    const onglets = { web: "web", application: "outils", bdd: "bdd", outils: "outils" };
     return onglets[morceaux[2]] || null;
 }
 

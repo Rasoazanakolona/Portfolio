@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import styles from "./Competence.module.css";
 import Web from "./Composant-Compets/Web/Web";
-import Appli from "./Composant-Compets/Application/Application";
 import Basededonne from "./Composant-Compets/BDD/BaseDeDonnee";
 import Outils from "./Composant-Compets/Outils/Outils";
 import { usePreferences } from '../../contexte/preferencesContexte';
@@ -10,7 +9,6 @@ import { ongletDepuisAncienneAdresse } from '../../contexte/sections';
 
 const onglets = [
     { id: "web", contenu: Web },
-    { id: "application", contenu: Appli },
     { id: "bdd", contenu: Basededonne },
     { id: "outils", contenu: Outils },
 ];
