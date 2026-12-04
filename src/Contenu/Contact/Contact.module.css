@@ -61,7 +61,7 @@
     text-decoration: none;
     width: 100%;
 }
-.contactLink i {
+.icone {
     background-color: var(--fond-icone);
     color: var(--accent);
     border-radius: 10px;
@@ -74,6 +74,12 @@
     justify-content: center;
     flex-shrink: 0;
 }
+/* Taille de l'icône = taille du texte de son cadre (font-size) */
+.icone svg {
+    width: 1em;
+    height: 1em;
+    color: inherit;
+}
 .contactLink p {
     color: var(--texte-fort);
     margin: 0;
@@ -82,7 +88,7 @@
     word-break: break-word;
     overflow-wrap: break-word;
 }
-.bloc:hover .contactLink i {
+.bloc:hover .icone {
     background: rgba(56, 189, 248, 0.2);
     color: var(--texte);
     box-shadow: 0 0 12px rgba(56, 189, 248, 0.3);
@@ -107,7 +113,7 @@
     .bloc {
         padding: 20px;
     }
-    .contactLink i {
+    .icone {
         width: 48px;
         height: 48px;
         font-size: 1.3rem;
