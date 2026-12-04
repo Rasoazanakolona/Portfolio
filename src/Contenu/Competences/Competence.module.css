@@ -49,6 +49,26 @@
     font-weight: 600;
 }
 
+/* Mode clair : le cyan pâle se voyait mal sur fond clair.
+   Onglets plus contrastés, et l'onglet actif en bleu plein. */
+:global([data-theme="clair"]) .BCompet {
+    color: var(--texte-doux);
+    border: 1px solid var(--bordure);
+    background: #ffffff;
+}
+
+:global([data-theme="clair"]) .BCompet:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: #ffffff;
+}
+
+:global([data-theme="clair"]) .BCompet:global(.active) {
+    color: var(--accent-texte-inverse) !important;
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
 @media (max-width: 768px) {
     .titreSection {
         font-size: 1.8rem;

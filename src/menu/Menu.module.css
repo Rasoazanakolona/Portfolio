@@ -67,10 +67,11 @@
     transform: scale(1.1);
 }
 
+/* Section active : couleur d'accent du site (cyan en sombre, bleu en clair) */
 .BMenu:global(.active) {
-    background-color: rgba(112, 54, 170, 0.6) !important;
-    color: var(--texte);
-    box-shadow: 0 0 15px rgba(112, 54, 170, 0.3);
+    background-color: var(--accent) !important;
+    color: var(--accent-texte-inverse);
+    box-shadow: 0 0 15px rgba(56, 189, 248, 0.3);
 }
 
 .burger {
