@@ -49,7 +49,7 @@ const traductions = {
             desktop: "DÉVELOPPEMENT DESKTOP",
             architecture: "ARCHITECTURE DE DONNÉES",
             basesDeDonnees: "BASES DE DONNÉES",
-            conception: "CONCEPTION",
+            conception: "CONCEPTION & MODÉLISATION",
             outils: "OUTILS",
             categoriesOutils: {
                 design: "Design UI/UX",
@@ -156,7 +156,7 @@ const traductions = {
             desktop: "DESKTOP DEVELOPMENT",
             architecture: "DATA ARCHITECTURE",
             basesDeDonnees: "DATABASES",
-            conception: "DATA MODELING",
+            conception: "DESIGN & MODELING",
             outils: "TOOLS",
             categoriesOutils: {
                 design: "UI/UX Design",

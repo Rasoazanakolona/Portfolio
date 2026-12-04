@@ -2,6 +2,7 @@ import styles from "../FBBAO.module.css"
 import mysql from "../../../../Icones/mysql.png"
 import postgresql from "../../../../Icones/postgresql.png"
 import surrealdb from "../../../../Icones/surrealdb-icone.png"
+import uml from "../../../../Icones/uml.png"
 import { Database, Workflow } from 'lucide-react';
 import { usePreferences } from '../../../../contexte/preferencesContexte';
 import Apparition from '../../../../composants/Apparition';
@@ -38,9 +39,15 @@ function Basededonne () {
 
                     <div className={styles.blocsDroite}>
                         <h3>{c.conception}</h3>
-                        <div className={styles.iconeMerise}>
-                            <Workflow size={80} strokeWidth={1.5} />
-                            <p>Merise</p>
+                        <div className={styles.groupeIcones}>
+                            <div className={styles.iconeMerise}>
+                                <Workflow size={60} strokeWidth={1.5} />
+                                <p>Merise</p>
+                            </div>
+                            <div>
+                                <img src={uml} alt="UML" title="UML" />
+                                <p>UML</p>
+                            </div>
                         </div>
                     </div>
                 </div>
