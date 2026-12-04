@@ -11,11 +11,13 @@ import Git from "../../../../Icones/git.png"
 import Keycloak from "../../../../Icones/keycloak-icon-color.png"
 import Docker from "../../../../Icones/docker-mark-ocean-blue.png"
 import Ollama from "../../../../Icones/Ollama_idAFFUENLe_1.png"
+import YEd from "../../../../Icones/yed.png"
 import { usePreferences } from '../../../../contexte/preferencesContexte';
 
 // Liste des outils : "categorie" renvoie au texte traduit dans traductions.js
 const outils = [
     { categorie: "design", nom: "Figma", logo: Figma },
+    { categorie: "diagrammes", nom: "yEd", logo: YEd },
     { categorie: "api", nom: "Postman", logo: Postman },
     { categorie: "gestion", nom: "Gantt Project", logo: Gantt },
     { categorie: "editeur", nom: "VS Code", logo: VSCode },

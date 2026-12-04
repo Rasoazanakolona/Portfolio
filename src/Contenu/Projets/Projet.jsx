@@ -21,6 +21,8 @@ import phoenix from "../../Icones/phoenix-framework-1024px.png"
 import surrealdb from "../../Icones/surrealdb-icone.png"
 import keycloak from "../../Icones/keycloak-icon-color.png"
 import ollama from "../../Icones/Ollama_idAFFUENLe_1.png"
+import tailwind from "../../Icones/tailwindcss.svg"
+import flowbite from "../../Icones/flowbite.png"
 
 import CP1 from "../../Captures/Projet1/1.png"
 import CP2 from "../../Captures/Projet1/2.png"
@@ -51,7 +53,8 @@ import CZ10 from "../../Captures/Projet4/10.png"
 import CZ11 from "../../Captures/Projet4/11.png"
 
 const icones = { HTML: html, CSS: css, JavaScript: js, React: react, Bootstrap: bootstrap, PHP: php, MySQL: mysql, Django: django, PostgreSQL: postgresql,
-    Elixir: elixir, "Phoenix LiveView": phoenix, SurrealDB: surrealdb, Keycloak: keycloak, Ollama: ollama };
+    Elixir: elixir, "Phoenix LiveView": phoenix, SurrealDB: surrealdb, Keycloak: keycloak, Ollama: ollama,
+    "Tailwind CSS": tailwind, Flowbite: flowbite };
 
 // Les textes (titre, date, description, légendes) sont dans contexte/traductions.js.
 // Pour afficher les boutons "Code" et "Démo", remplissez simplement github et demo.
@@ -60,7 +63,7 @@ const projets = [
     {
         id: "zania",
         captures: [CZ1, CZ2, CZ3, CZ4, CZ5, CZ6, CZ7, CZ8, CZ9, CZ10, CZ11],
-        technos: ["Elixir", "Phoenix LiveView", "SurrealDB", "Keycloak", "Ollama"],
+        technos: ["Elixir", "Phoenix LiveView", "Tailwind CSS", "Flowbite", "SurrealDB", "Keycloak", "Ollama"],
         github: "",
         demo: "",
     },

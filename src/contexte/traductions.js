@@ -53,6 +53,7 @@ const traductions = {
                 api: "Tests API",
                 gestion: "Gestion de projet",
                 editeur: "Éditeur de code",
+                diagrammes: "Conception UML et Merise",
                 ide: "IDE",
                 hebergement: "Hébergement de code",
                 versionnage: "Versionnage",
@@ -95,7 +96,7 @@ const traductions = {
                 materiels: {
                     date: "Mars 2025 – Juillet 2025",
                     titre: "Gestion des matériels et des équipements",
-                    description: "Ce projet a pour objectif de centraliser la gestion de tous les matériels et équipements au sein du Ministère de l'Enseignement Technique et de la Formation Professionnelle (METFP). Il permet à la DIDN (Direction de l'Innovation et du Développement Numérique) de suivre en temps réel les flux d'entrées et de sorties des équipements dans chaque région de Madagascar.",
+                    description: "Projet de fin d'études (DTS) qui a pour objectif de centraliser la gestion de tous les matériels et équipements au sein du Ministère de l'Enseignement Technique et de la Formation Professionnelle (METFP). Il permet à la DIDN (Direction de l'Innovation et du Développement Numérique) de suivre en temps réel les flux d'entrées et de sorties des équipements dans chaque région de Madagascar.",
                 },
             },
         },
@@ -165,6 +166,7 @@ const traductions = {
                 api: "API Testing",
                 gestion: "Project management",
                 editeur: "Code editor",
+                diagrammes: "UML and Merise design",
                 ide: "IDE",
                 hebergement: "Code hosting",
                 versionnage: "Version control",
@@ -207,7 +209,7 @@ const traductions = {
                 materiels: {
                     date: "March 2025 – July 2025",
                     titre: "Equipment and asset management",
-                    description: "This project centralizes the management of all equipment and assets within Madagascar's Ministry of Technical Education and Vocational Training (METFP). It allows the DIDN (Directorate of Innovation and Digital Development) to track equipment coming in and going out of every region of Madagascar in real time.",
+                    description: "Final-year project (DTS, Higher Technician Diploma) that centralizes the management of all equipment and assets within Madagascar's Ministry of Technical Education and Vocational Training (METFP). It allows the DIDN (Directorate of Innovation and Digital Development) to track equipment coming in and going out of every region of Madagascar in real time.",
                 },
             },
         },

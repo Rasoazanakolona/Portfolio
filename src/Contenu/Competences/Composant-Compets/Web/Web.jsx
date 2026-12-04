@@ -10,6 +10,8 @@ import css from "../../../../Icones/css.png"
 import js from "../../../../Icones/js.png"
 import elixir from "../../../../Icones/elixir.png"
 import phoenix from "../../../../Icones/phoenix-framework-1024px.png"
+import tailwind from "../../../../Icones/tailwindcss.svg"
+import flowbite from "../../../../Icones/flowbite.png"
 import { usePreferences } from '../../../../contexte/preferencesContexte';
 
 function Web () {
@@ -31,6 +33,8 @@ function Web () {
                         { nom: "React", logo: react },
                         { nom: "Bootstrap", logo: bootstrap },
                         { nom: "Phoenix LiveView", logo: phoenix },
+                        { nom: "Tailwind CSS", logo: tailwind },
+                        { nom: "Flowbite", logo: flowbite },
                     ]},
                 ]}
             />
