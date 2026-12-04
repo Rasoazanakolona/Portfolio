@@ -1,6 +1,7 @@
 import styles from "../FBBAO.module.css"
 import mysql from "../../../../Icones/mysql.png"
 import postgresql from "../../../../Icones/postgresql.png"
+import surrealdb from "../../../../Icones/surrealdb-icone.png"
 import { Database, Workflow } from 'lucide-react';
 function Basededonne () {
     return(
@@ -19,7 +20,11 @@ function Basededonne () {
                 </div>
                 <div>
                 <img src={postgresql} alt="PostgreSQL" title="postgresql"/>
-                <p>PostreSQL</p>
+                <p>PostgreSQL</p>
+                </div>
+                <div>
+                <img src={surrealdb} alt="SurrealDB" title="SurrealDB" className={styles.surrealIcone}/>
+                <p>SurrealDB</p>
                 </div>
                 </div>
             </div>

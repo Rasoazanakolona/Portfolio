@@ -9,7 +9,7 @@ function Apropos () {
                 <div className={styles.IPersonnelle}>
                     <div className={styles.TitreBlocs}>
                         <User size={22} color="#38bdf8" />
-                        <h3>INFORMATION PERSONNELLE</h3>
+                        <h3>INFORMATIONS PERSONNELLES</h3>
                     </div>
                     <div className={styles.detailIP}>
                         <div>
@@ -17,12 +17,12 @@ function Apropos () {
                             <p> RASOAZANAKOLONA</p>
                         </div>
                         <div>
-                            <h4>Prènom :</h4>
+                            <h4>Prénom :</h4>
                             <p>Heriniaina Jean Marco</p>
                         </div>
                         <div>
-                            <h4>Specialisé :</h4>
-                            <p className={styles.Specialiter}>Developpeur Web</p>
+                            <h4>Spécialité :</h4>
+                            <p className={styles.Specialiter}>Développeur Web</p>
                         </div>
                     </div>
                 </div>
@@ -30,10 +30,10 @@ function Apropos () {
                     <div className={styles.InfoBloc}>
                         <div className={styles.TitreBlocs}>
                             <Award size={22} color="#38bdf8" />
-                            <h3>COMPETENCE PERSONNELLES</h3>
+                            <h3>COMPÉTENCES PERSONNELLES</h3>
                         </div>
                        <div className={styles.detailID}>
-                            <p> <CheckCircle size={14} />  Serieux</p>
+                            <p> <CheckCircle size={14} />  Sérieux</p>
                             <p> <CheckCircle size={14} />  Flexible </p>
                             <p> <CheckCircle size={14} />  Travail en équipe</p>
                             <p> <CheckCircle size={14} />  Curieux</p>

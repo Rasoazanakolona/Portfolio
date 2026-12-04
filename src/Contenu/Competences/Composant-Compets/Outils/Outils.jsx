@@ -6,6 +6,9 @@ import Postman from "../../../../Icones/Postman.png"
 import VSCode from "../../../../Icones/vscode.png"
 import Github from "../../../../Icones/github.png"
 import Git from "../../../../Icones/git.png"
+import Keycloak from "../../../../Icones/keycloak-icon-color.png"
+import Docker from "../../../../Icones/docker-mark-ocean-blue.png"
+import Ollama from "../../../../Icones/Ollama_idAFFUENLe_1.png"
 function Outils () {
     return(
             <div>
@@ -15,9 +18,9 @@ function Outils () {
             <Wrench size={40} strokeWidth={1.5} color="#38bdf8" />
             <h3>OUTILS</h3>
             </div>
-            <div className={styles.BlocContet}>
+            <div className={`${styles.BlocContet} ${styles.grilleOutils}`}>
             <div className={styles.blocsDroite}>
-                <h3>Desing UI/UX</h3>
+                <h3>Design UI/UX</h3>
                 <img src={FIgma} alt="Figma" title="Figma" className={styles.figamIcone} />
                 <p>Figma</p>
             </div>
@@ -45,6 +48,21 @@ function Outils () {
                 <h3>Versionnage</h3>
                 <img src={Git} alt="Git" title="Git"/>
                 <p>Git</p>
+            </div>
+            <div className={styles.blocsDroite}>
+                <h3>Authentification</h3>
+                <img src={Keycloak} alt="Keycloak" title="Keycloak"/>
+                <p>Keycloak</p>
+            </div>
+            <div className={styles.blocsDroite}>
+                <h3>Conteneurisation</h3>
+                <img src={Docker} alt="Docker" title="Docker"/>
+                <p>Docker</p>
+            </div>
+            <div className={styles.blocsDroite}>
+                <h3>IA en local</h3>
+                <img src={Ollama} alt="Ollama" title="Ollama" className={styles.ollamaIcone}/>
+                <p>Ollama</p>
             </div>
             </div>
         </div>

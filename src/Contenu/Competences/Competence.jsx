@@ -1,4 +1,3 @@
-import React from 'react';
 import styles from "./Competence.module.css";
 import { NavLink, Routes, Route, Navigate } from 'react-router-dom'; 
 import Web from "./Composant-Compets/Web/Web";
@@ -15,7 +14,7 @@ function Competences () {
                 <div className={styles.BInterieur}>
                     <NavLink className={styles.BCompet} to="/Competence/Web">Web</NavLink>
                     <NavLink className={styles.BCompet} to="/Competence/Application">Application</NavLink>
-                    <NavLink className={styles.BCompet} to="/Competence/bdd">Base de donnée</NavLink>
+                    <NavLink className={styles.BCompet} to="/Competence/bdd">Base de données</NavLink>
                     <NavLink className={styles.BCompet} to="/Competence/Outils">Outils</NavLink>
                 </div>
 

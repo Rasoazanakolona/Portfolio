@@ -69,7 +69,7 @@ const QuittezAffichage = () => {
                         <div className={styles.Techno}>
                             <img src={html} alt="HTML" title="html"/>
                             <img src={css} alt="CSS" title="css"/>
-                            <img src={js} alt="Javascripte" title="javascripte" className={styles.JSIcone}/>
+                            <img src={js} alt="JavaScript" title="JavaScript" className={styles.JSIcone}/>
                         </div>
                     </div>
                     <div className={styles.CGauche}>
@@ -102,14 +102,14 @@ const QuittezAffichage = () => {
                         <img src={react} alt="React" title="react"/>
                         <img src={bootstrap} alt="Bootstrap" title="bootstrap" className={styles.bootstrapIcone}/>
                         <img src={django} alt="Django" title="django"/>
-                        <img src={postgresql} alt="PostegreSQL" title="postgresql"/>
+                        <img src={postgresql} alt="PostgreSQL" title="postgresql"/>
                     </div>
                 </div>
             </div>
             {InterfaceImageP && (
                 <div className={`${styles.BlocImage} ${estEnTrainDeFermer ? styles.BlocImageSortie : "" }`}>
                     <button type="button" onClick={QuittezAffichage}><X size={24} strokeWidth={2.5} /></button>
-                    <h3>CAPTURE DU PREMIER PROJET "GALLERY D'IMAGE"</h3>
+                    <h3>CAPTURES DU PREMIER PROJET "GALERIE D'IMAGES"</h3>
                     <div className={styles.BlocCaptures}>
                         <div className={styles.blocCap}>
                             <p>Authentification</p>
@@ -120,7 +120,7 @@ const QuittezAffichage = () => {
                             <img src={CP2} alt="" />
                         </div>
                         <div className={styles.blocCap}>
-                            <p>Option d'ecrant</p>
+                            <p>Options d'écran</p>
                             <img src={CP3} alt="" />
                         </div>
                         <div className={styles.blocCap}>
@@ -132,7 +132,7 @@ const QuittezAffichage = () => {
                             <img src={CP5} alt="" />
                         </div>
                         <div className={styles.blocCap}>
-                            <p>Ensemble de touts les albums</p>
+                            <p>Ensemble de tous les albums</p>
                             <img src={CP6} alt="" />
                         </div>
                         <div className={styles.blocCap}>
@@ -146,34 +146,34 @@ const QuittezAffichage = () => {
             {InterfaceImageD && (
                 <div className={`${styles.BlocImage} ${estEnTrainDeFermer ? styles.BlocImageSortie : "" }`}>
                     <button type="button" onClick={QuittezAffichage}><X size={24} strokeWidth={2.5} /></button>
-                    <h3>CAPTURE DU DEUXIEME PROJET "GESTION ETUDIANT ET PRESENCE"</h3>
+                    <h3>CAPTURES DU DEUXIÈME PROJET "GESTION DES ÉTUDIANTS ET DES PRÉSENCES"</h3>
                     <div className={styles.BlocCaptures}>
                         <div className={styles.blocCap}>
                             <p>Page d'accueil</p>
                             <img src={CD1} alt="" />
                         </div>
                         <div className={styles.blocCap}>
-                            <p>Page d'Inscription</p>
+                            <p>Page d'inscription</p>
                             <img src={CD2} alt="" />
                         </div>
                         <div className={styles.blocCap}>
-                            <p>List des étudiants</p>
+                            <p>Liste des étudiants</p>
                             <img src={CD3} alt="" />
                         </div>
                         <div className={styles.blocCap}>
-                            <p>Enregistrement du présence</p>
+                            <p>Enregistrement des présences</p>
                             <img src={CD4} alt="" />
                         </div>
                         <div className={styles.blocCap}>
-                            <p>List des présence</p>
+                            <p>Liste des présences</p>
                             <img src={CD5} alt="" />
                         </div>
                         <div className={styles.blocCap}>
-                            <p>Tableau de bord du présence</p>
+                            <p>Tableau de bord des présences</p>
                             <img src={CD6} alt="" />
                         </div>
                         <div className={styles.blocCap}>
-                            <p>Tableau de bord du présence sous forme graphe</p>
+                            <p>Tableau de bord des présences sous forme de graphique</p>
                             <img src={CD7} alt="" />
                         </div>
                     </div>

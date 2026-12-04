@@ -12,7 +12,7 @@ function Appli () {
             </div>
             <div className={styles.blocsSeul}>
                 <h3>DÉVELOPPEMENT DESKTOP</h3>
-                <img src={NetBeans} alt="Windev" />
+                <img src={NetBeans} alt="NetBeans" title="NetBeans" />
                 <p>NetBeans</p>
             </div>
         </div>

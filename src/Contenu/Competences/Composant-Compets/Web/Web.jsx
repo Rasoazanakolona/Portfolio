@@ -7,6 +7,8 @@ import bootstrap from "../../../../Icones/bootstrap.png"
 import html from "../../../../Icones/html.png"
 import css from "../../../../Icones/css.png"
 import js from "../../../../Icones/js.png"
+import elixir from "../../../../Icones/elixir.png"
+import phoenix from "../../../../Icones/phoenix-framework-1024px.png"
 
 function Web () {
     return(
@@ -29,8 +31,8 @@ function Web () {
                         <p>CSS</p>
                     </div>
                     <div>
-                        <img src={js} alt="Javascripte" title="javascripte" className={styles.JSIcone}/>
-                        <p>Javascripte</p>
+                        <img src={js} alt="JavaScript" title="JavaScript" className={styles.JSIcone}/>
+                        <p>JavaScript</p>
                     </div>
                     <div>
                         <img src={bootstrap} alt="Bootstrap" title="bootstrap" className={styles.bootstrapIcone}/>
@@ -53,14 +55,30 @@ function Web () {
             </div>
             <div className={styles.BlocContet}>
             <div className={styles.blocIconeBP}>
-                <h3>LANGUAGE</h3>
-                <img src={php} alt="PHP" title="php" className={styles.phpIcone}/>
-                <p>PHP</p>
+                <h3>LANGUAGES</h3>
+                <div className={styles.groupeIcones}>
+                    <div>
+                        <img src={php} alt="PHP" title="PHP" className={styles.phpIcone}/>
+                        <p>PHP</p>
+                    </div>
+                    <div>
+                        <img src={elixir} alt="Elixir" title="Elixir" className={styles.elixirIcone}/>
+                        <p>Elixir</p>
+                    </div>
+                </div>
             </div>
             <div className={styles.blocsDroite}>
-                <h3>FRAMEWORK</h3>
-                <img src={django} alt="Django" title="django"/>
-                <p>Django</p>
+                <h3>FRAMEWORKS</h3>
+                <div className={styles.groupeIcones}>
+                    <div>
+                        <img src={django} alt="Django" title="Django"/>
+                        <p>Django</p>
+                    </div>
+                    <div>
+                        <img src={phoenix} alt="Phoenix" title="Phoenix"/>
+                        <p>Phoenix</p>
+                    </div>
+                </div>
             </div>
             </div>
         </div>
