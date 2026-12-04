@@ -47,14 +47,16 @@ function Accueil () {
 
             <div className={styles.Blocs}>
                 <div className={styles.ContenuAnt}>
-                    <motion.img
-                        src={Profile}
-                        alt={t.accueil.photo}
-                        className={styles.ProfilImage}
+                    {/* Photo ronde dans un anneau dégradé qui tourne lentement */}
+                    <motion.div
+                        className={styles.cadrePhoto}
                         initial={{ opacity: 0, scale: 0.85 }}
                         animate={{ opacity: 1, scale: 1 }}
                         transition={{ duration: 0.7, ease: "easeOut" }}
-                    />
+                    >
+                        <span className={styles.anneau} aria-hidden="true" />
+                        <img src={Profile} alt={t.accueil.photo} className={styles.ProfilImage} />
+                    </motion.div>
                     <motion.div
                         className={styles.TextWrapper}
                         initial={{ opacity: 0, x: 40 }}
