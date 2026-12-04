@@ -18,6 +18,11 @@ html, body {
    THÈMES : toutes les couleurs du site sont ici.
    Mode sombre par défaut, mode clair avec data-theme="clair".
    ========================================================= */
+:root {
+    /* Hauteur du menu fixe : valeur de départ, remplacée par la vraie hauteur mesurée dans App.jsx */
+    --hauteur-menu: 90px;
+}
+
 :root,
 [data-theme="sombre"] {
     --fond: #0f172a;

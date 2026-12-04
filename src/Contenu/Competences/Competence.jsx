@@ -1,36 +1,61 @@
+import { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import styles from "./Competence.module.css";
-import { NavLink, Routes, Route, Navigate } from 'react-router-dom';
 import Web from "./Composant-Compets/Web/Web";
 import Appli from "./Composant-Compets/Application/Application";
 import Basededonne from "./Composant-Compets/BDD/BaseDeDonnee";
 import Outils from "./Composant-Compets/Outils/Outils";
 import { usePreferences } from '../../contexte/preferencesContexte';
+import { ongletDepuisAncienneAdresse } from '../../contexte/sections';
+
+const onglets = [
+    { id: "web", contenu: Web },
+    { id: "application", contenu: Appli },
+    { id: "bdd", contenu: Basededonne },
+    { id: "outils", contenu: Outils },
+];
 
 function Competences () {
     const { t } = usePreferences();
-    const o = t.competences.onglets;
+    const noms = t.competences.onglets;
+    // Onglet ouvert au départ : "web", sauf si une ancienne adresse (ex : /Competence/Outils) en demande un autre
+    const [ongletActif, setOngletActif] = useState(() => ongletDepuisAncienneAdresse(window.location.pathname) || "web");
+
+    const Contenu = onglets.find((o) => o.id === ongletActif).contenu;
 
     return (
         <div className={styles.competenceContenu}>
-            <h1>{t.competences.titre}</h1>
+            <h2 className={styles.titreSection}>{t.competences.titre}</h2>
 
             <div className={styles.Blocs}>
-                <div className={styles.BInterieur}>
-                    <NavLink className={styles.BCompet} to="/Competence/Web">{o.web}</NavLink>
-                    <NavLink className={styles.BCompet} to="/Competence/Application">{o.application}</NavLink>
-                    <NavLink className={styles.BCompet} to="/Competence/bdd">{o.bdd}</NavLink>
-                    <NavLink className={styles.BCompet} to="/Competence/Outils">{o.outils}</NavLink>
+                <div className={styles.BInterieur} role="tablist">
+                    {onglets.map((onglet) => (
+                        <button
+                            key={onglet.id}
+                            type="button"
+                            role="tab"
+                            aria-selected={ongletActif === onglet.id}
+                            className={`${styles.BCompet} ${ongletActif === onglet.id ? 'active' : ''}`}
+                            onClick={() => setOngletActif(onglet.id)}
+                        >
+                            {noms[onglet.id]}
+                        </button>
+                    ))}
                 </div>
 
-                <div className={styles.grille}>
-                    <Routes>
-                        <Route path='/' element={<Navigate to="Web" replace />} />
-
-                        <Route path='Web/*' element={<Web/>}/>
-                        <Route path='bdd' element={<Basededonne/>}/>
-                        <Route path='Application' element={<Appli/>}/>
-                        <Route path='Outils' element={<Outils/>}/>
-                    </Routes>
+                {/* Changement d'onglet en fondu, sans faire bouger la page */}
+                <div className={styles.grille} role="tabpanel">
+                    <AnimatePresence mode="wait" initial={false}>
+                        <motion.div
+                            key={ongletActif}
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0 }}
+                            transition={{ duration: 0.2 }}
+                        >
+                            <Contenu />
+                        </motion.div>
+                    </AnimatePresence>
                 </div>
             </div>
         </div>

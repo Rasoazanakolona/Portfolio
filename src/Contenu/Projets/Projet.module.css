@@ -1,13 +1,13 @@
 .Contenu {
     color: var(--texte-fort);
-    min-height: 100vh;
     background: transparent;
     display: flex;
     flex-direction: column;
     flex: 1;
 }
 
-.Contenu h1 {
+.titreSection {
+    font-size: 2em;
     margin: 20px 0 20px 25px;
 }
 
@@ -292,7 +292,7 @@
 
 /* ===== Responsive ===== */
 @media (max-width: 768px) {
-    .Contenu h1 {
+    .titreSection {
         font-size: 1.8rem;
         margin: 15px 0 15px 15px;
         text-align: center;

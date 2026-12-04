@@ -3,9 +3,6 @@
     flex-direction: column;
     width: 100%;
 }
-.HeroSection h1 {
-    margin: 20px 0 20px 25px;
-}
 .Blocs {
     display: flex;
     flex-direction: column;
@@ -14,9 +11,8 @@
     width: 100%;
     padding: 20px;
     box-sizing: border-box;
-    border-top: solid 2px var(--separateur);
-    min-height: calc(100vh - 160px);
-    animation: Sorter 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    /* L'accueil remplit tout l'écran sous le menu */
+    min-height: calc(100vh - var(--hauteur-menu));
 }
 .ContenuAnt {
     display: flex;
@@ -119,16 +115,6 @@
     0% { background-position: 0% center; }
     50% { background-position: 100% center; }
     100% { background-position: 0% center; }
-}
-@keyframes Sorter {
-    from {
-        transform: translateY(-10px);
-        opacity: 0;
-    }
-    to {
-        transform: translateY(0);
-        opacity: 1;
-    }
 }
 @media (max-width: 850px) {
     .ContenuAnt {

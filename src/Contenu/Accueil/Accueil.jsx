@@ -36,9 +36,6 @@ function Accueil () {
 
     return (
         <div className={styles.contenuAccueil}>
-            <header className={styles.HeroSection}>
-                <h1>{t.accueil.titre}</h1>
-            </header>
             <div className={styles.Blocs}>
                 <div className={styles.ContenuAnt}>
                     <motion.img
@@ -55,9 +52,9 @@ function Accueil () {
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ duration: 0.7, delay: 0.2, ease: "easeOut" }}
                     >
-                        <h2 className={styles.NomArtiste}>
+                        <h1 className={styles.NomArtiste}>
                             Rasoazanakolona Heriniaina Jean Marco
-                        </h2>
+                        </h1>
                         <h3 className={styles.typewriter}>
                             {displayText}
                             {phase !== "finished" && (

@@ -1,4 +1,5 @@
-.Apropos h1{
+.titreSection {
+    font-size: 2em;
     margin: 20px 0 20px 25px;
 }
 .blocs{
@@ -6,7 +7,6 @@
     display: flex;
     flex-direction: column;
     padding:  0 25px 40px 25px;
-    animation: Sorter 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
 }
 .IPersonnelle, .InfoBloc{
     background: var(--fond-carte);
@@ -103,20 +103,10 @@
     .detailID {
         grid-template-columns: 1fr;
     }
-    .Apropos h1 {
+    .titreSection {
         font-size: 1.8rem;
         margin: 15px 0 15px 15px;
         text-align: center; 
     }
 
-}
-@keyframes Sorter{
-    from {
-        transform: translateY(-10px);
-        opacity: 0;
-    }
-    to{
-        transform: translateY(0);
-        opacity: 1;
-    }
 }

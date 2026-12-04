@@ -16,7 +16,7 @@ const traductions = {
         },
         cv: {
             bouton: "Mon CV",
-            info: "Maintenez le clic gauche pour glisser, cliquez pour télécharger",
+            info: "Télécharger mon CV (PDF)",
         },
         accueil: {
             titre: "Accueil",
@@ -123,7 +123,7 @@ const traductions = {
         },
         cv: {
             bouton: "My resume",
-            info: "Hold left click to drag, click to download",
+            info: "Download my resume (PDF)",
         },
         accueil: {
             titre: "Home",

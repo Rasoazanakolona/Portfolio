@@ -1,106 +1,63 @@
-import { useState, useEffect, useRef } from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
-import { DownloadCloud } from 'lucide-react';
+import { useEffect, useRef } from 'react';
 import Menu from "./menu/Menu";
 import Accueil from './Contenu/Accueil/Accueil';
 import Projet from "./Contenu/Projets/Projet";
 import Apropos from './Contenu/Apropos/Apropos';
 import Competences from './Contenu/Competences/Competence';
 import Contact from './Contenu/Contact/Contact';
-import cv from "./Contenu/Accueil/CV_RASOAZANAKOLONA_Heriniaina_Jean_Marco.pdf"; 
 import styles from './App.module.css';
 import { usePreferences } from './contexte/preferencesContexte';
+import { sections, sectionDepuisAncienneAdresse, allerA } from './contexte/sections';
 
 function App() {
-    const { t, langue } = usePreferences();
-    const [position, setPosition] = useState({ x: window.innerWidth - 160, y: 25 });
-    const [isDragging, setIsDragging] = useState(false);
-    
-    const dragRef = useRef({ startX: 0, startY: 0, posX: 0, posY: 0, totalMovement: 0 });
+    const { langue } = usePreferences();
+    const menuRef = useRef(null);
 
-    const handleMouseDown = (e) => {
-        if (e.button !== 0) return; 
-        setIsDragging(true);
-
-        dragRef.current = {
-            startX: e.clientX,
-            startY: e.clientY,
-            posX: position.x,
-            posY: position.y,
-            totalMovement: 0 
-        };
-        e.preventDefault();
-    };
-
+    // Mesure la vraie hauteur du menu (elle change si le menu passe sur 2 lignes)
+    // et la met dans la variable CSS --hauteur-menu, utilisée pour décaler le contenu.
     useEffect(() => {
-        const handleMouseMove = (e) => {
-            if (!isDragging) return;
-            
-            const deltaX = e.clientX - dragRef.current.startX;
-            const deltaY = e.clientY - dragRef.current.startY;
-            
-            dragRef.current.totalMovement = Math.sqrt(deltaX * deltaX + deltaY * deltaY);
-            
-            const newX = Math.max(10, Math.min(window.innerWidth - 150, dragRef.current.posX + deltaX));
-            const newY = Math.max(10, Math.min(window.innerHeight - 60, dragRef.current.posY + deltaY));
-            
-            setPosition({ x: newX, y: newY });
+        const menu = menuRef.current;
+        if (!menu) return;
+        const mettreAJour = () => {
+            document.documentElement.style.setProperty('--hauteur-menu', `${menu.offsetHeight}px`);
         };
+        mettreAJour();
+        const observateur = new ResizeObserver(mettreAJour);
+        observateur.observe(menu);
+        return () => observateur.disconnect();
+    }, []);
 
-        const handleMouseUp = () => {
-            setIsDragging(false);
-        };
+    // À l'ouverture : si l'adresse vise une section (#projets ou ancienne adresse /Projet),
+    // on y va une fois la page entièrement chargée (images comprises), pour arriver au bon endroit.
+    useEffect(() => {
+        const ancre = window.location.hash.slice(1);
+        const cible = sectionDepuisAncienneAdresse(window.location.pathname)
+            || (sections.some((s) => s.id === ancre) ? ancre : null);
+        if (!cible) return;
 
-        if (isDragging) {
-            window.addEventListener('mousemove', handleMouseMove);
-            window.addEventListener('mouseup', handleMouseUp);
+        const y_aller = () => allerA(cible, "auto");
+        if (document.readyState === "complete") {
+            const minuterie = setTimeout(y_aller, 0);
+            return () => clearTimeout(minuterie);
         }
-
-        return () => {
-            window.removeEventListener('mousemove', handleMouseMove);
-            window.removeEventListener('mouseup', handleMouseUp);
-        };
-    }, [isDragging]);
-
-    const handleLinkClick = (e) => {
-
-        if (dragRef.current.totalMovement > 5) {
-            e.preventDefault();
-        }
-    };
+        window.addEventListener("load", y_aller, { once: true });
+        return () => window.removeEventListener("load", y_aller);
+    }, []);
 
     return (
-        <Router>
-            <div className={styles.corps}>
-                <div className={styles.Menu}>
-                    <Menu/>
-                </div>
-                <div className={styles.Contenue}>
-                    
-                    <a 
-                        href={cv} 
-                        download 
-                        className={`${styles.floatingCV} ${isDragging ? styles.dragging : ''}`}
-                        style={{ left: `${position.x}px`, top: `${position.y}px` }}
-                        onMouseDown={handleMouseDown}
-                        onClick={handleLinkClick} 
-                        title={t.cv.info}
-                    >
-                        <DownloadCloud size={22} strokeWidth={1.5} />
-                        <span>{t.cv.bouton}</span>
-                    </a>
-
-                    <Routes>
-                        <Route path='/' element={<Navigate to="/Accueil" replace />} />
-                        <Route path='/Accueil' element={<Accueil key={langue}/>}/>
-                        <Route path='/Projet' element={<Projet/>}/>
-                        <Route path='/Apropos' element={<Apropos/>}/>
-                        <Route path='/Competence/*' element={<Competences/>}/>
-                        <Route path='/Contact' element={<Contact/>}/>
-                    </Routes>
-                </div>
-            </div>   
-        </Router>  
+        <div className={styles.corps}>
+            <div className={styles.Menu} ref={menuRef}>
+                <Menu/>
+            </div>
+            <div className={styles.Contenue}>
+                {/* Toutes les sections sur une seule page, dans l'ordre du menu */}
+                <section id="accueil" className={styles.section}><Accueil key={langue}/></section>
+                <section id="apropos" className={styles.section}><Apropos/></section>
+                <section id="competences" className={styles.section}><Competences/></section>
+                <section id="projets" className={styles.section}><Projet/></section>
+                <section id="contact" className={styles.section}><Contact/></section>
+            </div>
+        </div>
     );
 }
 

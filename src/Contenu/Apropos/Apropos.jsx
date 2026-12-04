@@ -9,7 +9,7 @@ function Apropos () {
 
     return(
         <div className={styles.Apropos}>
-            <h1>{a.titre}</h1>
+            <h2 className={styles.titreSection}>{a.titre}</h2>
             <div className={styles.blocs}>
                 <Apparition>
                     <div className={styles.IPersonnelle}>

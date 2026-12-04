@@ -18,7 +18,7 @@ function Contact () {
     return(
         <div className={styles.contenuC}>
             <header className={styles.HeroSection}>
-                <h1>{c.titre}</h1>
+                <h2 className={styles.titreSection}>{c.titre}</h2>
             </header>
             <div className={styles.blocs}>
                 <div className={styles.grilleContact}>

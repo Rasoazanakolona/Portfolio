@@ -130,7 +130,7 @@ function Projet () {
 
     return(
         <div className={styles.Contenu}>
-            <h1>{p.titre}</h1>
+            <h2 className={styles.titreSection}>{p.titre}</h2>
 
             <div className={styles.grille}>
                 {projets.map((projet, i) => (
