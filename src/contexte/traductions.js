@@ -20,7 +20,7 @@ const traductions = {
         },
         accueil: {
             titre: "Accueil",
-            presentation: "Étudiant en Informatique et passionné par le développement, mon expertise technique s'étend des architectures Front-end aux solutions Back-end, avec une attention constante portée à l'expérience utilisateur.",
+            presentation: "Développeur Web diplômé d'une Licence en Informatique, spécialisé en développement web, je possède des compétences en Front-end et Back-end. Passionné par la programmation, je m'intéresse particulièrement à la conception de solutions web fonctionnelles, performantes et centrées sur l'expérience utilisateur.",
             photo: "Photo de profil",
             github: "Mon GitHub",
             linkedin: "Mon LinkedIn",
@@ -35,7 +35,7 @@ const traductions = {
             competencesPerso: "COMPÉTENCES PERSONNELLES",
             qualites: ["Sérieux", "Flexible", "Travail en équipe", "Curieux", "Créatif"],
             objectifs: "OBJECTIFS",
-            objectifTexte: "Recherche d'un stage de 3 mois immédiatement disponible dans le domaine du développement web et logiciel.",
+            objectifTexte: "À la recherche d'opportunités professionnelles en développement web et logiciel, je suis disponible immédiatement pour mettre en pratique mes compétences, contribuer à des projets concrets et développer mon expérience professionnelle.",
         },
         competences: {
             titre: "Compétences",
@@ -72,7 +72,14 @@ const traductions = {
             fermer: "Fermer",
             captures: "Captures",
             video: "Vidéo",
+            lancerVideo: "Lancer la vidéo",
             liste: {
+                zania: {
+                    date: "Août 2026 – Novembre 2026",
+                    titre: "Zania Center : plateforme e-commerce intelligente",
+                    description: "Projet de fin d'études (Licence) réalisé pour ZANIA Madagascar : une place de marché avec un espace client, un espace entreprise et un espace administrateur. Commande, paiement par Mobile Money ou en espèces, suivi de livraison, et un assistant intelligent (IA en local) qui répond aux questions des utilisateurs.",
+                    captures: ["Connexion (Keycloak)", "Catalogue des produits", "Fiche produit", "Panier", "Espace entreprise : tableau de bord", "Espace entreprise : ajout d'un produit", "Espace entreprise : suivi des commandes", "Espace administrateur : tableau de bord", "Espace administrateur : détail d'une entreprise", "Espace administrateur : validation des produits", "Affichage sur smartphone"],
+                },
                 galerie: {
                     date: "Mai 2024",
                     titre: "Galerie d'images interactive",
@@ -125,7 +132,7 @@ const traductions = {
         },
         accueil: {
             titre: "Home",
-            presentation: "Computer Science student passionate about software development, my technical expertise ranges from Front-end architectures to Back-end solutions, with a constant focus on user experience.",
+            presentation: "Web Developer with a Bachelor's degree in Computer Science, specialized in web development, I have skills in both Front-end and Back-end. Passionate about programming, I am particularly interested in designing functional, high-performance and user-centered web solutions.",
             photo: "Profile picture",
             github: "My GitHub",
             linkedin: "My LinkedIn",
@@ -140,7 +147,7 @@ const traductions = {
             competencesPerso: "SOFT SKILLS",
             qualites: ["Reliable", "Flexible", "Teamwork", "Curious", "Creative"],
             objectifs: "GOALS",
-            objectifTexte: "Looking for a 3-month internship in web and software development, available immediately.",
+            objectifTexte: "Looking for professional opportunities in web and software development, I am available immediately to put my skills into practice, contribute to real-world projects and grow my professional experience.",
         },
         competences: {
             titre: "Skills",
@@ -177,7 +184,14 @@ const traductions = {
             fermer: "Close",
             captures: "Screenshots",
             video: "Video",
+            lancerVideo: "Play the video",
             liste: {
+                zania: {
+                    date: "August 2026 – November 2026",
+                    titre: "Zania Center: smart e-commerce platform",
+                    description: "Final-year project (Bachelor's degree) built for ZANIA Madagascar: a marketplace with a customer space, a partner-company space and an administrator space. Ordering, payment by Mobile Money or cash, delivery tracking, and an intelligent assistant (local AI) that answers users' questions.",
+                    captures: ["Sign-in (Keycloak)", "Product catalog", "Product page", "Cart", "Company space: dashboard", "Company space: adding a product", "Company space: order tracking", "Admin space: dashboard", "Admin space: company details", "Admin space: product validation", "Smartphone display"],
+                },
                 galerie: {
                     date: "May 2024",
                     titre: "Interactive image gallery",

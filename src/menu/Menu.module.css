@@ -45,7 +45,7 @@
     align-items: center;
     justify-content: flex-start;
     flex-wrap: wrap;
-    transition: all 0.4s ease;
+    transition: max-height 0.4s ease, padding 0.4s ease;
 }
 
 .BMenu {
@@ -102,6 +102,9 @@
     .head {
         display: flex;
         flex-direction: column;
+        /* Sans ça, pendant l'ouverture (hauteur qui grandit depuis 0), les liens qui n'ont
+           pas encore la place passent à côté : en ligne, puis 2 colonnes, puis 1 */
+        flex-wrap: nowrap;
         align-items: stretch;
         width: 100%;
         max-height: 0; 

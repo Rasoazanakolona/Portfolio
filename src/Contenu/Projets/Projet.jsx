@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { AnimatePresence, motion } from "framer-motion"
-import { X, Images, PlayCircle, ExternalLink } from 'lucide-react';
+import { X, Images, PlayCircle, ExternalLink, Play } from 'lucide-react';
 import { FaGithub } from 'react-icons/fa';
 import styles from "./Projet.module.css"
 import { usePreferences } from '../../contexte/preferencesContexte';
@@ -16,6 +16,11 @@ import django from "../../Icones/django.png"
 import mysql from "../../Icones/mysql.png"
 import postgresql from "../../Icones/postgresql.png"
 import php from "../../Icones/php.png"
+import elixir from "../../Icones/elixir.png"
+import phoenix from "../../Icones/phoenix-framework-1024px.png"
+import surrealdb from "../../Icones/surrealdb-icone.png"
+import keycloak from "../../Icones/keycloak-icon-color.png"
+import ollama from "../../Icones/Ollama_idAFFUENLe_1.png"
 
 import CP1 from "../../Captures/Projet1/1.png"
 import CP2 from "../../Captures/Projet1/2.png"
@@ -33,15 +38,36 @@ import CD5 from "../../Captures/Projet2/1 (5).png"
 import CD6 from "../../Captures/Projet2/1 (6).png"
 import CD7 from "../../Captures/Projet2/1 (7).png"
 
-const icones = { HTML: html, CSS: css, JavaScript: js, React: react, Bootstrap: bootstrap, PHP: php, MySQL: mysql, Django: django, PostgreSQL: postgresql };
+import CZ1 from "../../Captures/Projet4/1.png"
+import CZ2 from "../../Captures/Projet4/2.png"
+import CZ3 from "../../Captures/Projet4/3.png"
+import CZ4 from "../../Captures/Projet4/4.png"
+import CZ5 from "../../Captures/Projet4/5.png"
+import CZ6 from "../../Captures/Projet4/6.png"
+import CZ7 from "../../Captures/Projet4/7.png"
+import CZ8 from "../../Captures/Projet4/8.png"
+import CZ9 from "../../Captures/Projet4/9.png"
+import CZ10 from "../../Captures/Projet4/10.png"
+import CZ11 from "../../Captures/Projet4/11.png"
+
+const icones = { HTML: html, CSS: css, JavaScript: js, React: react, Bootstrap: bootstrap, PHP: php, MySQL: mysql, Django: django, PostgreSQL: postgresql,
+    Elixir: elixir, "Phoenix LiveView": phoenix, SurrealDB: surrealdb, Keycloak: keycloak, Ollama: ollama };
 
 // Les textes (titre, date, description, légendes) sont dans contexte/traductions.js.
 // Pour afficher les boutons "Code" et "Démo", remplissez simplement github et demo.
+// Ordre d'affichage : du plus récent au plus ancien.
 const projets = [
     {
-        id: "galerie",
-        captures: [CP1, CP2, CP3, CP4, CP5, CP6, CP7],
-        technos: ["HTML", "CSS", "JavaScript"],
+        id: "zania",
+        captures: [CZ1, CZ2, CZ3, CZ4, CZ5, CZ6, CZ7, CZ8, CZ9, CZ10, CZ11],
+        technos: ["Elixir", "Phoenix LiveView", "SurrealDB", "Keycloak", "Ollama"],
+        github: "",
+        demo: "",
+    },
+    {
+        id: "materiels",
+        video: videoMateriels,
+        technos: ["React", "Bootstrap", "Django", "PostgreSQL"],
         github: "",
         demo: "",
     },
@@ -53,13 +79,47 @@ const projets = [
         demo: "",
     },
     {
-        id: "materiels",
-        video: videoMateriels,
-        technos: ["React", "Bootstrap", "Django", "PostgreSQL"],
+        id: "galerie",
+        captures: [CP1, CP2, CP3, CP4, CP5, CP6, CP7],
+        technos: ["HTML", "CSS", "JavaScript"],
         github: "",
         demo: "",
     },
 ];
+
+// Vidéo en pause à l'ouverture, avec un grand bouton ▶ au centre.
+// Les contrôles du navigateur n'apparaissent qu'une fois la vidéo lancée.
+function LecteurVideo({ src, libelle }) {
+    const video = useRef(null);
+    const [demarre, setDemarre] = useState(false);
+
+    return (
+        <div className={styles.lecteur}>
+            <video
+                ref={video}
+                className={styles.videoFenetre}
+                src={src}
+                controls={demarre}
+                preload="metadata"
+                playsInline
+                onPlay={() => setDemarre(true)}
+            />
+            {!demarre && (
+                <button
+                    type="button"
+                    className={styles.boutonLecture}
+                    onClick={() => video.current?.play()}
+                    aria-label={libelle}
+                    title={libelle}
+                >
+                    <span className={styles.triangle}>
+                        <Play fill="currentColor" strokeWidth={0} aria-hidden="true" />
+                    </span>
+                </button>
+            )}
+        </div>
+    );
+}
 
 function CarteProjet({ projet, textes, t, onOuvrir }) {
     const [deplie, setDeplie] = useState(false);
@@ -178,7 +238,7 @@ function Projet () {
                             {/* Seule cette partie défile : l'en-tête (titre + bouton fermer) reste fixe */}
                             <div className={styles.contenuFenetre}>
                                 {projetOuvert.video ? (
-                                    <video className={styles.videoFenetre} src={projetOuvert.video} controls autoPlay />
+                                    <LecteurVideo src={projetOuvert.video} libelle={p.lancerVideo} />
                                 ) : (
                                     <div className={styles.grilleCaptures}>
                                         {projetOuvert.captures.map((capture, i) => (

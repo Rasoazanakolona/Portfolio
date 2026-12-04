@@ -282,7 +282,66 @@
     text-align: center;
 }
 
+/* Lecteur vidéo : grand bouton ▶ par-dessus tant que la vidéo n'est pas lancée */
+.lecteur {
+    position: relative;
+}
+
+.boutonLecture {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.35);
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.boutonLecture:hover {
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.triangle {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(56, 189, 248, 0.9);
+    color: #ffffff;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.triangle svg {
+    width: 46px;
+    height: 46px;
+    margin-left: 6px; /* centrage optique du triangle */
+}
+
+.boutonLecture:hover .triangle,
+.boutonLecture:focus-visible .triangle {
+    transform: scale(1.1);
+    background: #0ea5e9;
+}
+
+@media (max-width: 600px) {
+    .triangle {
+        width: 70px;
+        height: 70px;
+    }
+    .triangle svg {
+        width: 34px;
+        height: 34px;
+    }
+}
+
 .videoFenetre {
+    display: block;
     width: 100%;
     max-height: 70vh;
     border-radius: 12px;
